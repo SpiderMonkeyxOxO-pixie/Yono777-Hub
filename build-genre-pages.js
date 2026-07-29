@@ -400,7 +400,6 @@ ${JSON.stringify(schemaFAQ, null, 2)}
     </div>
   </footer>
 
-  <script src="/script.js"></script>
   <script>
     /* FAQ accordion */
     document.querySelectorAll('.faq-item__q').forEach(btn => {
