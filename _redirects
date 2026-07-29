@@ -1,0 +1,6 @@
+# Cloudflare Pages / Netlify-style redirects for yono777hub.com
+# https://developers.cloudflare.com/pages/configuration/redirects/
+
+# Old APK build superseded by yono777_F9MJSA3PM5J.apk (2026-07-29) — send any
+# bookmarked/inbound links to the old filename to the current build.
+/Yono777Hub.apk /yono777_F9MJSA3PM5J.apk 301

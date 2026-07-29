@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yono777hub.com/sitemap.xml
+
+# Disallow internal/utility paths
+Disallow: /node_modules/
+Disallow: /Compliance-poster/
