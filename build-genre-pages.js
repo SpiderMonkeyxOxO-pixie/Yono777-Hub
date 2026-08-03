@@ -1,15 +1,15 @@
-/* ═══════════════════════════════════════════════════════════════
-   YONO777HUB — build-genre-pages.js
+﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   YONO777HUB â€” build-genre-pages.js
    Generates 5 genre hub pages:
      fantasy/index.html, action/index.html, mystery/index.html
      sports/index.html, lifestyle/index.html
    Run: node build-genre-pages.js
-═══════════════════════════════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const fs   = require('fs');
 const path = require('path');
 
-/* ── Load game data ── */
+/* â”€â”€ Load game data â”€â”€ */
 const tmpFile = path.join(__dirname, '_tmp_data_build2.js');
 const dataCode = fs.readFileSync(path.join(__dirname, 'game/data.js'), 'utf8');
 fs.writeFileSync(tmpFile,
@@ -25,88 +25,88 @@ function escHtml(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
-/* ── Genre definitions ── */
+/* â”€â”€ Genre definitions â”€â”€ */
 const GENRES = [
   {
     slug: 'fantasy',
     label: 'Fantasy',
-    title: '17 Fantasy &amp; Mythology Games — 2026 Reviews | Yono777Hub',
-    description: '17 fantasy &amp; mythology games reviewed and PEGI-rated by Yono777Hub — from Greek Olympus to Javanese legend. Editorial scores, content guidance, full reviews.',
-    intro: `Fantasy gaming at its finest draws from the oldest human traditions — mythology, legend, and the sacred. At Yono777Hub, our Fantasy collection curates the most ambitious mythology-based and world-building games across every tradition: Greek, Norse, Egyptian, Javanese, Chinese, and beyond.
+    title: '17 Fantasy &amp; Mythology Games â€” 2026 Reviews | Yono777Hub',
+    description: '17 fantasy &amp; mythology games reviewed and PEGI-rated by Yono777Hub â€” from Greek Olympus to Javanese legend. Editorial scores, content guidance, full reviews.',
+    intro: `Fantasy gaming at its finest draws from the oldest human traditions â€” mythology, legend, and the sacred. At Yono777Hub, our Fantasy collection curates the most ambitious mythology-based and world-building games across every tradition: Greek, Norse, Egyptian, Javanese, Chinese, and beyond.
 
-Each title in our Fantasy collection is selected for its commitment to genuine world-building, mythological authenticity, and narrative ambition. These are not generic fantasy adventures — they are games that treat their source traditions with scholarly respect and creative flair, delivering experiences that feel both ancient and alive.
+Each title in our Fantasy collection is selected for its commitment to genuine world-building, mythological authenticity, and narrative ambition. These are not generic fantasy adventures â€” they are games that treat their source traditions with scholarly respect and creative flair, delivering experiences that feel both ancient and alive.
 
 From the divine chaos of Gates of Olympus to the Javanese warrior mythology of Gates of Gatotkaca, from the Norse maritime legend of Power of the Kraken to the Egyptian court intrigue of Gorgeous Cleopatra, our Fantasy reviews give you the full editorial picture: gameplay design, visual quality, mythological accuracy, PEGI rating, and an honest assessment of whether the game earns its ambitions.`,
-    schemaDescription: 'A curated collection of editorial reviews for fantasy games on Yono777Hub — mythology-rich epics, divine world games, and legendary creature adventures across Greek, Norse, Egyptian, Javanese, Chinese, and other world traditions.',
+    schemaDescription: 'A curated collection of editorial reviews for fantasy games on Yono777Hub â€” mythology-rich epics, divine world games, and legendary creature adventures across Greek, Norse, Egyptian, Javanese, Chinese, and other world traditions.',
   },
   {
     slug: 'action',
     label: 'Action',
     title: '23 Action Games Reviewed &amp; PEGI-Rated | Yono777Hub',
-    description: '23 action games reviewed by Yono777Hub — military dramas, martial arts epics, and crime thrillers, rated for authenticity, dramatic purpose, and PEGI guidance.',
+    description: '23 action games reviewed by Yono777Hub â€” military dramas, martial arts epics, and crime thrillers, rated for authenticity, dramatic purpose, and PEGI guidance.',
     intro: `Action gaming earns its name when the action serves a story. Yono777Hub's Action collection selects games where the gameplay sequences are not spectacle for their own sake but the dramatic expression of character, stakes, and consequence.
 
 Our editorial approach to action reviews goes deeper than a combat system analysis. We assess whether the action sequences are designed with purpose, whether the game's dramatic investment earns the violence it depicts, and whether the player comes away feeling the weight of what they have experienced.
 
-The Action collection spans an extraordinary range: military dramas built with real special-forces consultation (Onslaught), martial arts epics derived from documented historical fighting traditions (Realm of Honor), crime thrillers with genuine moral complexity (CrashX, Yakuza Honor), and creature adventures crafted with scientific rigour (Jurassic Kingdom, The Pride Lands). What they share is the conviction that action, at its best, is an argument — not a product.`,
-    schemaDescription: 'Editorial reviews of action games on Yono777Hub — military dramas, martial arts epics, crime thrillers, vehicle action, and creature adventures, reviewed for gameplay authenticity and dramatic purpose.',
+The Action collection spans an extraordinary range: military dramas built with real special-forces consultation (Onslaught), martial arts epics derived from documented historical fighting traditions (Realm of Honor), crime thrillers with genuine moral complexity (CrashX, Yakuza Honor), and creature adventures crafted with scientific rigour (Jurassic Kingdom, The Pride Lands). What they share is the conviction that action, at its best, is an argument â€” not a product.`,
+    schemaDescription: 'Editorial reviews of action games on Yono777Hub â€” military dramas, martial arts epics, crime thrillers, vehicle action, and creature adventures, reviewed for gameplay authenticity and dramatic purpose.',
   },
   {
     slug: 'mystery',
     label: 'Mystery',
-    title: 'Mystery &amp; Horror Game Reviews — Psychological, Supernatural &amp; Noir | Yono777Hub',
-    description: 'Yono777Hub\'s Mystery & Horror game reviews — atmospheric horror, supernatural thrillers, and psychological noir. In-depth editorial analysis, PEGI 18 content guidance.',
-    intro: `Horror and mystery meet at the point where the known world becomes unreliable. Yono777Hub's Mystery collection brings together atmospheric horror, supernatural thrillers, psychological noir, and archaeological dread — curated for players who want games that disturb, unsettle, and haunt long after the final level.
+    title: 'Mystery &amp; Horror Game Reviews â€” Psychological, Supernatural &amp; Noir | Yono777Hub',
+    description: 'Yono777Hub\'s Mystery & Horror game reviews â€” atmospheric horror, supernatural thrillers, and psychological noir. In-depth editorial analysis, PEGI 18 content guidance.',
+    intro: `Horror and mystery meet at the point where the known world becomes unreliable. Yono777Hub's Mystery collection brings together atmospheric horror, supernatural thrillers, psychological noir, and archaeological dread â€” curated for players who want games that disturb, unsettle, and haunt long after the final level.
 
-Our Mystery reviews take horror seriously as an artistic form. We assess dread over shock, atmosphere over spectacle, and thematic depth over surface scares. The finest entries in our Mystery collection — Darkness, Franken, Nightfall Hunting, Tower — are works of genuine formal ambition that earn their PEGI 18 ratings through the weight of their ideas, not just their content.
+Our Mystery reviews take horror seriously as an artistic form. We assess dread over shock, atmosphere over spectacle, and thematic depth over surface scares. The finest entries in our Mystery collection â€” Darkness, Franken, Nightfall Hunting, Tower â€” are works of genuine formal ambition that earn their PEGI 18 ratings through the weight of their ideas, not just their content.
 
-The collection ranges from the procedural biosafety thriller of Infected Zone to the ancient horror of Mummy and Cursed Crypt, from the supernatural noir of Limbo Rider to the concept thriller architecture of Tower. These are games designed to make you feel genuinely afraid — not of monsters, but of what the monsters represent.`,
-    schemaDescription: 'Editorial reviews of mystery and horror games on Yono777Hub — psychological horror, supernatural thrillers, archaeological horror, noir, and existential dread, reviewed for atmosphere, thematic depth, and content rating.',
+The collection ranges from the procedural biosafety thriller of Infected Zone to the ancient horror of Mummy and Cursed Crypt, from the supernatural noir of Limbo Rider to the concept thriller architecture of Tower. These are games designed to make you feel genuinely afraid â€” not of monsters, but of what the monsters represent.`,
+    schemaDescription: 'Editorial reviews of mystery and horror games on Yono777Hub â€” psychological horror, supernatural thrillers, archaeological horror, noir, and existential dread, reviewed for atmosphere, thematic depth, and content rating.',
   },
   {
     slug: 'sports',
     label: 'Sports',
-    title: 'Sports Game Reviews — Drama, Authenticity &amp; Athletic Storytelling | Yono777Hub',
-    description: 'Yono777Hub\'s Sports game reviews — horse racing, motorsport, football, aviation, and more. Editorial picks focused on athletic authenticity and genuine dramatic storytelling.',
-    intro: `The finest sports games are not simulations — they are character studies that happen to take place in sporting arenas. Yono777Hub's Sports collection selects games where athletic competition is the lens through which genuinely human stories are told: stories of obsession, failure, comeback, and the specific courage that sport requires.
+    title: 'Sports Game Reviews â€” Drama, Authenticity &amp; Athletic Storytelling | Yono777Hub',
+    description: 'Yono777Hub\'s Sports game reviews â€” horse racing, motorsport, football, aviation, and more. Editorial picks focused on athletic authenticity and genuine dramatic storytelling.',
+    intro: `The finest sports games are not simulations â€” they are character studies that happen to take place in sporting arenas. Yono777Hub's Sports collection selects games where athletic competition is the lens through which genuinely human stories are told: stories of obsession, failure, comeback, and the specific courage that sport requires.
 
 Our editorial approach to sports reviews prioritises authenticity and dramatic purpose. We work with titles that use real-world reference, consult actual athletes and sports specialists, and treat their sporting worlds with the same documentary rigour that the best non-fiction sports writing brings to its subjects.
 
 From the compressed tension of Penalty Shootout (ninety seconds expanded into a complete human portrait) to the fourteen months of real aerial reference behind Aviator's flight sequences, from the documentary honesty of Horse Race's racing world to the kinetic underground circuit authenticity of CrashX, our Sports collection covers the full range of what sports gaming can achieve when it takes its subjects seriously.`,
-    schemaDescription: 'Editorial reviews of sports games on Yono777Hub — horse racing, football, aviation, motorsport, fishing adventure, and athletic drama, reviewed for sporting authenticity and narrative quality.',
+    schemaDescription: 'Editorial reviews of sports games on Yono777Hub â€” horse racing, football, aviation, motorsport, fishing adventure, and athletic drama, reviewed for sporting authenticity and narrative quality.',
   },
   {
     slug: 'lifestyle',
     label: 'Lifestyle',
     title: '11 Lifestyle &amp; Music Games, Reviewed (2026) | Yono777Hub',
-    description: '11 lifestyle &amp; music games reviewed by Yono777Hub — comedy, culture, and character-driven stories rated for warmth, authenticity, and PEGI age guidance.',
-    intro: `Lifestyle gaming explores how people live — how they find joy, make music, share food, build friendship, and navigate the ordinary and extraordinary moments of human experience. Yono777Hub's Lifestyle collection curates the games that do this with genuine warmth, cultural specificity, and creative ambition.
+    description: '11 lifestyle &amp; music games reviewed by Yono777Hub â€” comedy, culture, and character-driven stories rated for warmth, authenticity, and PEGI age guidance.',
+    intro: `Lifestyle gaming explores how people live â€” how they find joy, make music, share food, build friendship, and navigate the ordinary and extraordinary moments of human experience. Yono777Hub's Lifestyle collection curates the games that do this with genuine warmth, cultural specificity, and creative ambition.
 
-These are not simple casual games. Hip Hop Panda is a media-ecology satire constructed around genuinely extraordinary hip-hop music. Oh My Girls is a coming-of-age musical game of rare emotional specificity. Money Mania is a precisely observed comedy about the way money distorts moral reasoning. Fruits is a three-year visual journey through the cultural and cosmological significance of botanical life. The common thread is that all of them take their subjects — and their players — seriously.
+These are not simple casual games. Hip Hop Panda is a media-ecology satire constructed around genuinely extraordinary hip-hop music. Oh My Girls is a coming-of-age musical game of rare emotional specificity. Money Mania is a precisely observed comedy about the way money distorts moral reasoning. Fruits is a three-year visual journey through the cultural and cosmological significance of botanical life. The common thread is that all of them take their subjects â€” and their players â€” seriously.
 
 Our Lifestyle reviews assess cultural authenticity, the quality of original music where applicable, comedy design, emotional honesty, and whether the game earns its warmth through genuine observation or merely assumes it.`,
-    schemaDescription: 'Editorial reviews of lifestyle and music games on Yono777Hub — comedy adventures, music dramas, food-centred narratives, cultural celebrations, and slice-of-life storytelling, reviewed for cultural authenticity and warmth.',
+    schemaDescription: 'Editorial reviews of lifestyle and music games on Yono777Hub â€” comedy adventures, music dramas, food-centred narratives, cultural celebrations, and slice-of-life storytelling, reviewed for cultural authenticity and warmth.',
   },
 ];
 
-/* ── Genre FAQ per genre ── */
+/* â”€â”€ Genre FAQ per genre â”€â”€ */
 const GENRE_FAQS = {
   fantasy: [
-    { q: 'What kinds of fantasy games does Yono777Hub review?', a: 'Our Fantasy collection focuses on mythology-based games and world-building epics. We review titles that draw from documented historical traditions — Greek, Norse, Egyptian, Javanese, Chinese, and others — alongside original fantasy worlds built with comparable ambition and depth.' },
+    { q: 'What kinds of fantasy games does Yono777Hub review?', a: 'Our Fantasy collection focuses on mythology-based games and world-building epics. We review titles that draw from documented historical traditions â€” Greek, Norse, Egyptian, Javanese, Chinese, and others â€” alongside original fantasy worlds built with comparable ambition and depth.' },
     { q: 'Are the mythology elements in Yono777Hub Fantasy games accurate?', a: 'Mythology accuracy is a central part of our Fantasy game reviews. We assess whether games treat their source traditions with scholarly respect and clearly distinguish between historically informed world-building and creative invention. Our editorial reviews note where games align with or diverge from documented mythological sources.' },
     { q: 'What PEGI ratings do Fantasy games on Yono777Hub carry?', a: 'Most Fantasy titles carry PEGI 16 ratings for fantasy violence, supernatural content, and mature thematic material. A small number of mythology games dealing with intense supernatural horror or graphic content carry PEGI 18. Each game page includes a detailed content rating and specific guidance.' },
     { q: 'Which Fantasy games should I play first on Yono777Hub?', a: 'We recommend starting with Gates of Olympus (Greek mythology epic), Gates of Gatotkaca (Javanese mythology), Power of the Kraken (Norse maritime legend), or Dragon Hatch (original dragon fantasy with Eastern and Western influences). All four are reviewed in full on their individual game pages.' },
   ],
   action: [
-    { q: 'What types of Action games does Yono777Hub specialise in reviewing?', a: 'Our Action collection spans military drama, martial arts epics, crime thriller, vehicle-based action, supernatural action, and creature adventure. We prioritise games with strong narrative foundations — where the action sequences serve a story rather than existing purely as spectacle.' },
+    { q: 'What types of Action games does Yono777Hub specialise in reviewing?', a: 'Our Action collection spans military drama, martial arts epics, crime thriller, vehicle-based action, supernatural action, and creature adventure. We prioritise games with strong narrative foundations â€” where the action sequences serve a story rather than existing purely as spectacle.' },
     { q: 'Are Action games on Yono777Hub suitable for all players?', a: 'Action titles range from PEGI 7 adventure games to PEGI 18 military dramas. Each game page includes a detailed content rating covering combat intensity, thematic complexity, and specific content advisories. Most of our Action collection carries PEGI 16 for action combat and intense sequences.' },
     { q: 'How does Yono777Hub rate action game quality?', a: 'Our editorial ratings for Action games assess combat design quality, gameplay authenticity (including real-world consultation where relevant), narrative coherence, pacing, and whether the action sequences carry genuine dramatic purpose. A high rating means the game earns its action through story and character investment.' },
     { q: 'Which Action games are most highly rated on Yono777Hub?', a: 'Our most acclaimed Action titles include Onslaught (special forces military drama, built with real consultation), Realm of Honor (warrior code drama with historically derived combat), Jurassic Kingdom (palaeontologically accurate creature adventure), and Yakuza Honor (Tokyo crime drama with Scorsese-level character depth).' },
   ],
   mystery: [
-    { q: 'How does Yono777Hub distinguish Mystery from Horror games?', a: 'We treat mystery and horror as a continuous spectrum. Mystery games centre on investigation, deduction, and revelation; horror games centre on dread, fear, and the uncanny. Many of our strongest titles combine both — which we describe as dark mystery. The distinction matters less than the quality of the unsettling.' },
+    { q: 'How does Yono777Hub distinguish Mystery from Horror games?', a: 'We treat mystery and horror as a continuous spectrum. Mystery games centre on investigation, deduction, and revelation; horror games centre on dread, fear, and the uncanny. Many of our strongest titles combine both â€” which we describe as dark mystery. The distinction matters less than the quality of the unsettling.' },
     { q: 'Do Mystery game reviews on Yono777Hub contain spoilers?', a: 'All our reviews are written with strict spoiler discipline. We describe premise, atmosphere, and tone without revealing plot resolutions, twist endings, or mystery solutions. Our editorial policy is to give you enough to make an informed decision without compromising your play experience.' },
-    { q: 'How intense is the horror content in Yono777Hub Mystery games?', a: 'Horror intensity varies considerably. Each game page includes specific horror-intensity descriptions alongside general PEGI ratings — ranging from atmospheric suspense and cerebral dread through to intense psychological horror and content not suitable for sensitive players. All PEGI 18 titles are explicitly noted.' },
+    { q: 'How intense is the horror content in Yono777Hub Mystery games?', a: 'Horror intensity varies considerably. Each game page includes specific horror-intensity descriptions alongside general PEGI ratings â€” ranging from atmospheric suspense and cerebral dread through to intense psychological horror and content not suitable for sensitive players. All PEGI 18 titles are explicitly noted.' },
     { q: 'Which Mystery games are most highly rated on Yono777Hub?', a: 'Our most acclaimed Mystery titles include Darkness (available-light psychological horror, masterwork of atmospheric dread), Nightfall Hunting (Finnish forest supernatural thriller of extraordinary formal discipline), Tower (concept thriller that builds to a conclusion of staggering philosophical implication), and Franken (philosophically serious Shelley adaptation in a bioethics setting).' },
   ],
   sports: [
@@ -116,14 +116,14 @@ const GENRE_FAQS = {
     { q: 'Which Sports games are most acclaimed on Yono777Hub?', a: 'Standout titles include Penalty Shootout (World Cup penalty drama that turns 90 seconds into a complete human portrait), Aviator (supersonic test-pilot drama with 14 months of real aerial reference), Horse Race (thoroughbred underdog story of genuine emotional depth), and CrashX (underground motorsport infiltration thriller compared to Michael Mann\'s Heat).' },
   ],
   lifestyle: [
-    { q: 'What does Lifestyle mean in the Yono777Hub context?', a: 'Our Lifestyle collection encompasses music games, comedy adventures, food-centred narratives, cultural celebrations, biographical dramas, and slice-of-life stories. These are games that explore how people live, celebrate, create, and find meaning — with genuine warmth, cultural specificity, and creative ambition.' },
+    { q: 'What does Lifestyle mean in the Yono777Hub context?', a: 'Our Lifestyle collection encompasses music games, comedy adventures, food-centred narratives, cultural celebrations, biographical dramas, and slice-of-life stories. These are games that explore how people live, celebrate, create, and find meaning â€” with genuine warmth, cultural specificity, and creative ambition.' },
     { q: 'Are Lifestyle games on Yono777Hub suitable for all ages?', a: 'Most Lifestyle titles carry PEGI 7 ratings and are suitable for general audiences, though some deal with mature relationship themes and carry higher ratings. Individual game pages include detailed content ratings. The Lifestyle collection is generally our most family-accessible genre.' },
     { q: 'What makes Lifestyle games worth playing?', a: 'The finest Lifestyle games offer genuine windows into worlds and ways of living most players would never otherwise encounter. Hip Hop Panda is a media-ecology comedy with extraordinary original music. Fruits is a three-year visual journey through botanical cosmology. Idol Rush is an unflinching music competition drama with live-recorded performances throughout. These games enrich as much as they entertain.' },
     { q: 'Which Lifestyle games are most acclaimed on Yono777Hub?', a: 'Our most celebrated Lifestyle titles include Hip Hop Panda (infectiously funny global media satire with genuinely extraordinary original music), Oh My Girls (emotionally precise coming-of-age music game), Idol Rush (documentary-honest music competition drama), and Fruits (meditative visual journey through the cultural significance of botanical life across six ecosystems).' },
   ],
 };
 
-/* ── Build a genre page ── */
+/* â”€â”€ Build a genre page â”€â”€ */
 function buildGenrePage(genre) {
   const games = ALL_POSTERS.filter(p => p.categories.includes(genre.slug));
   const faqs  = GENRE_FAQS[genre.slug] || [];
@@ -133,7 +133,7 @@ function buildGenrePage(genre) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     '@id': pageUrl,
-    name: genre.title.replace(/&amp;/g, '&').replace(/&mdash;/g, '—'),
+    name: genre.title.replace(/&amp;/g, '&').replace(/&mdash;/g, 'â€”'),
     description: genre.schemaDescription,
     url: pageUrl,
     inLanguage: 'en-IN',
@@ -160,13 +160,13 @@ function buildGenrePage(genre) {
   const gameCards = games.map(p => {
     const slug = toSlug(p.name);
     const desc = DESCRIPTIONS[p.name] || '';
-    const snippet = desc.length > 100 ? desc.slice(0, 100).replace(/\s\S*$/, '') + '…' : desc;
+    const snippet = desc.length > 100 ? desc.slice(0, 100).replace(/\s\S*$/, '') + 'â€¦' : desc;
     return `
         <a class="genre-game-card" href="/game/${slug}/" title="${escHtml(p.name)}">
           <div class="genre-game-card__img-wrap">
             <img
               src="/Movie poster/thumb/${escHtml(p.file)}"
-              alt="${escHtml(p.name)} — Game cover art"
+              alt="${escHtml(p.name)} â€” Game cover art"
               loading="lazy"
               decoding="async"
               width="175"
@@ -261,7 +261,7 @@ ${JSON.stringify(schemaFAQ, null, 2)}
 
   <header class="topbar" id="topbar" role="banner">
     <div class="topbar__inner">
-      <a href="/" class="brand" aria-label="Yono777Hub — Home">YONO<span class="num">777</span>HUB</a>
+      <a href="/" class="brand" aria-label="Yono777Hub â€” Home">YONO<span class="num">777</span>HUB</a>
       <nav class="topbar__nav" role="navigation" aria-label="Primary navigation">
         <a href="/trending">Trending</a>
         <a href="/fantasy/" ${genre.slug === 'fantasy' ? 'aria-current="page"' : ''}>Fantasy</a>
@@ -276,7 +276,7 @@ ${JSON.stringify(schemaFAQ, null, 2)}
         <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span><span></span>
         </button>
-        <a href="/yono777_F9MJSA3PM5J.apk" download="yono777_F9MJSA3PM5J.apk" class="btn btn--outline"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download App</a>
+        <a href="/yono777_SCHFQRY8DAS.apk" download="yono777_SCHFQRY8DAS.apk" class="btn btn--outline"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download App</a>
       </div>
     </div>
   </header>
@@ -301,7 +301,7 @@ ${JSON.stringify(schemaFAQ, null, 2)}
       <li><a href="/content-guidelines">Content Guidelines</a></li>
     </ul>
     <div class="mobile-nav__foot">
-      <a href="/yono777_F9MJSA3PM5J.apk" download="yono777_F9MJSA3PM5J.apk" class="btn btn--primary" style="width:100%;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download App</a>
+      <a href="/yono777_SCHFQRY8DAS.apk" download="yono777_SCHFQRY8DAS.apk" class="btn btn--primary" style="width:100%;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download App</a>
     </div>
   </nav>
 
@@ -456,11 +456,12 @@ ${JSON.stringify(schemaFAQ, null, 2)}
 </html>`;
 }
 
-/* ── Run ── */
+/* â”€â”€ Run â”€â”€ */
 for (const genre of GENRES) {
   const dir = path.join(__dirname, genre.slug);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), buildGenrePage(genre), 'utf8');
-  console.log(`  ✓  /${genre.slug}/  (${ALL_POSTERS.filter(p => p.categories.includes(genre.slug)).length} games)`);
+  console.log(`  âœ“  /${genre.slug}/  (${ALL_POSTERS.filter(p => p.categories.includes(genre.slug)).length} games)`);
 }
 console.log('\nDone. Created 5 genre hub pages.');
+

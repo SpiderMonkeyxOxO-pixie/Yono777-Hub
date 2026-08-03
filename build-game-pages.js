@@ -1,14 +1,14 @@
-/* ═══════════════════════════════════════════════════════════════
-   YONO777HUB — build-game-pages.js
+﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   YONO777HUB â€” build-game-pages.js
    Generates 56 pre-rendered static HTML files at:
      game/[slug]/index.html
    Run: node build-game-pages.js
-═══════════════════════════════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const fs   = require('fs');
 const path = require('path');
 
-/* ── Load game data by writing a temporary CommonJS wrapper ── */
+/* â”€â”€ Load game data by writing a temporary CommonJS wrapper â”€â”€ */
 const tmpFile = path.join(__dirname, '_tmp_data_build.js');
 const dataCode = fs.readFileSync(path.join(__dirname, 'game/data.js'), 'utf8');
 fs.writeFileSync(tmpFile,
@@ -17,7 +17,7 @@ fs.writeFileSync(tmpFile,
 const { ALL_POSTERS, DESCRIPTIONS, PLATFORM_FAQS, CATEGORY_FAQS, GAME_FAQS } = require(tmpFile);
 fs.unlinkSync(tmpFile);
 
-/* ── Helpers ── */
+/* â”€â”€ Helpers â”€â”€ */
 function toSlug(n) {
   return n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
@@ -57,11 +57,11 @@ function genreHubUrl(cat) {
 }
 function metaDesc(desc, gameName, rating, pegi) {
   const clean = desc.replace(/['"]/g, '').replace(/\s+/g, ' ').trim();
-  const truncated = clean.length > 120 ? clean.slice(0, 120).replace(/\s\S*$/, '') + '…' : clean;
-  return `${gameName} game review — ${truncated} Editorial rating: ${rating}/5. ${pegi} rated.`;
+  const truncated = clean.length > 120 ? clean.slice(0, 120).replace(/\s\S*$/, '') + 'â€¦' : clean;
+  return `${gameName} game review â€” ${truncated} Editorial rating: ${rating}/5. ${pegi} rated.`;
 }
 
-/* ── Build FAQ static HTML ── */
+/* â”€â”€ Build FAQ static HTML â”€â”€ */
 function buildFaqHtml(faqs) {
   return faqs.map(f => `
     <div class="faq-item">
@@ -77,7 +77,7 @@ function buildFaqHtml(faqs) {
     </div>`).join('\n');
 }
 
-/* ── Build static JSON-LD ── */
+/* â”€â”€ Build static JSON-LD â”€â”€ */
 function buildSchema(poster, slug, desc, rating, contentRat, catLabel, faqs) {
   const pageUrl = `https://yono777hub.com/game/${slug}/`;
   const imgUrl  = `https://yono777hub.com/${encodeURIComponent('Movie poster/' + poster.file)}`;
@@ -126,14 +126,14 @@ function buildSchema(poster, slug, desc, rating, contentRat, catLabel, faqs) {
   ].join('\n  ');
 }
 
-/* ── Build info cards static HTML ── */
+/* â”€â”€ Build info cards static HTML â”€â”€ */
 function buildInfoCards(poster, rating, contentRat, catLabel) {
-  const stars = '★'.repeat(Math.round(parseFloat(rating))) + '☆'.repeat(5 - Math.round(parseFloat(rating)));
+  const stars = 'â˜…'.repeat(Math.round(parseFloat(rating))) + 'â˜†'.repeat(5 - Math.round(parseFloat(rating)));
   const cards = [
     {
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
       title: `Editorial Rating: ${rating}/5`,
-      body: `${escHtml(stars)} — Our editorial team rates <em>${escHtml(poster.name)}</em> ${rating} out of 5 for gameplay design, visual quality, and narrative depth.`,
+      body: `${escHtml(stars)} â€” Our editorial team rates <em>${escHtml(poster.name)}</em> ${rating} out of 5 for gameplay design, visual quality, and narrative depth.`,
     },
     {
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
@@ -154,13 +154,13 @@ function buildInfoCards(poster, rating, contentRat, catLabel) {
         </div>`).join('\n');
 }
 
-/* ── Page tags HTML ── */
+/* â”€â”€ Page tags HTML â”€â”€ */
 function buildTagsHtml(poster, contentRat) {
   const tags = [...(poster.tags || []), contentRat.label];
   return tags.map(t => `<span class="tag">${escHtml(t)}</span>`).join('');
 }
 
-/* ── Main page generator ── */
+/* â”€â”€ Main page generator â”€â”€ */
 function buildGamePage(poster) {
   const slug       = toSlug(poster.name);
   const desc       = DESCRIPTIONS[poster.name] || `An exciting game: ${poster.name}.`;
@@ -213,7 +213,7 @@ function buildGamePage(poster) {
   <meta property="og:title" content="${escHtml(poster.name)} &mdash; Game Review | Yono777Hub" />
   <meta property="og:description" content="${escHtml(descMeta)}" />
   <meta property="og:image" content="${imgUrlEnc}" />
-  <meta property="og:image:alt" content="${escHtml(poster.name)} — Game cover art on Yono777Hub" />
+  <meta property="og:image:alt" content="${escHtml(poster.name)} â€” Game cover art on Yono777Hub" />
   <meta property="og:url" content="${pageUrl}" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -239,7 +239,7 @@ function buildGamePage(poster) {
     <div class="compliance-bar__inner">
       <svg class="compliance-bar__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <p class="compliance-bar__text">
-        <strong>18+ Only.</strong> Some games carry PEGI 18 ratings and contain mature content. This is an editorial game review platform — not a streaming or gambling service.
+        <strong>18+ Only.</strong> Some games carry PEGI 18 ratings and contain mature content. This is an editorial game review platform â€” not a streaming or gambling service.
         <a href="/content-guidelines">Content Guidelines &rarr;</a>
       </p>
       <button class="compliance-bar__close" id="complianceClose" aria-label="Dismiss notice"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -249,7 +249,7 @@ function buildGamePage(poster) {
   <!-- Topbar -->
   <header class="topbar" id="topbar" role="banner">
     <div class="topbar__inner">
-      <a href="/" class="brand" aria-label="Yono777Hub — Home">YONO<span class="num">777</span>HUB</a>
+      <a href="/" class="brand" aria-label="Yono777Hub â€” Home">YONO<span class="num">777</span>HUB</a>
       <nav class="topbar__nav" role="navigation" aria-label="Primary navigation">
         <a href="/trending">Trending</a>
         <a href="/fantasy/">Fantasy</a>
@@ -264,7 +264,7 @@ function buildGamePage(poster) {
         <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span><span></span>
         </button>
-        <a href="/yono777_F9MJSA3PM5J.apk" download="yono777_F9MJSA3PM5J.apk" class="btn btn--outline"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download App</a>
+        <a href="/yono777_SCHFQRY8DAS.apk" download="yono777_SCHFQRY8DAS.apk" class="btn btn--outline"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download App</a>
       </div>
     </div>
   </header>
@@ -289,7 +289,7 @@ function buildGamePage(poster) {
       <li><a href="/content-guidelines">Content Guidelines</a></li>
     </ul>
     <div class="mobile-nav__foot">
-      <a href="/yono777_F9MJSA3PM5J.apk" download="yono777_F9MJSA3PM5J.apk" class="btn btn--primary" style="width:100%;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download App</a>
+      <a href="/yono777_SCHFQRY8DAS.apk" download="yono777_SCHFQRY8DAS.apk" class="btn btn--primary" style="width:100%;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download App</a>
       <p class="mobile-nav__disclaimer">Game Review Platform &bull; 56+ Games Reviewed &bull; PEGI 18 Mature Content</p>
     </div>
   </nav>
@@ -297,7 +297,7 @@ function buildGamePage(poster) {
   <!-- Game Hero (static content for SEO + JS enrichment) -->
   <section class="game-hero" id="game-hero" role="region" aria-labelledby="game-title">
     <div class="game-hero__backdrop">
-      <img src="${escHtml(imgSrc)}" alt="${escHtml(poster.name)} — Game cover art" id="heroImg" class="game-hero__img" width="1920" height="1080" fetchpriority="high" />
+      <img src="${escHtml(imgSrc)}" alt="${escHtml(poster.name)} â€” Game cover art" id="heroImg" class="game-hero__img" width="1920" height="1080" fetchpriority="high" />
       <div class="game-hero__gradient"></div>
     </div>
     <div class="game-hero__content">
@@ -313,7 +313,7 @@ function buildGamePage(poster) {
       <div class="game-hero__tags" id="heroTags">${tagsHtml}</div>
       <p class="game-hero__desc" id="heroDesc">${escHtml(desc)}</p>
       <div class="game-hero__cta">
-        <a href="/yono777_F9MJSA3PM5J.apk" download="yono777_F9MJSA3PM5J.apk" class="btn btn--gold" id="watchBtn">
+        <a href="/yono777_SCHFQRY8DAS.apk" download="yono777_SCHFQRY8DAS.apk" class="btn btn--gold" id="watchBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           Download Now
         </a>
@@ -417,7 +417,7 @@ function buildGamePage(poster) {
 </html>`;
 }
 
-/* ── Run ── */
+/* â”€â”€ Run â”€â”€ */
 let created = 0;
 let skipped = 0;
 
@@ -433,7 +433,8 @@ for (const poster of ALL_POSTERS) {
   const html = buildGamePage(poster);
   fs.writeFileSync(outFile, html, 'utf8');
   created++;
-  console.log(`  ✓  /game/${slug}/`);
+  console.log(`  âœ“  /game/${slug}/`);
 }
 
 console.log(`\nDone. Created ${created} static game pages.`);
+
