@@ -1,43 +1,29 @@
-﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   YONO777HUB â€” build-game-pages.js
+﻿/* ═══════════════════════════════════════════════════════════════
+   YONO777HUB — build-game-pages.js
    Generates 56 pre-rendered static HTML files at:
      game/[slug]/index.html
    Run: node build-game-pages.js
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+═══════════════════════════════════════════════════════════════ */
 
 const fs   = require('fs');
 const path = require('path');
 
-/* â”€â”€ Load game data by writing a temporary CommonJS wrapper â”€â”€ */
+/* ── Load game data by writing a temporary CommonJS wrapper ──
+   composeDescription, CONTENT_RATING, and getGameFaqs are the shared,
+   single-sourced, honest-content logic from data.js — this generator
+   used to keep its own duplicate (fabricated) copies of this logic,
+   which is exactly how the fabricated-rating bug got buried here. */
 const tmpFile = path.join(__dirname, '_tmp_data_build.js');
 const dataCode = fs.readFileSync(path.join(__dirname, 'game/data.js'), 'utf8');
 fs.writeFileSync(tmpFile,
-  dataCode + '\nmodule.exports = { ALL_POSTERS, DESCRIPTIONS, PLATFORM_FAQS, CATEGORY_FAQS, GAME_FAQS };'
+  dataCode + '\nmodule.exports = { ALL_POSTERS, PLATFORM_FAQS, CATEGORY_FAQS, composeDescription, CONTENT_RATING, getGameFaqs, GAME_TYPE_LABEL };'
 );
-const { ALL_POSTERS, DESCRIPTIONS, PLATFORM_FAQS, CATEGORY_FAQS, GAME_FAQS } = require(tmpFile);
+const { ALL_POSTERS, PLATFORM_FAQS, CATEGORY_FAQS, composeDescription, CONTENT_RATING, getGameFaqs, GAME_TYPE_LABEL } = require(tmpFile);
 fs.unlinkSync(tmpFile);
 
-/* â”€â”€ Helpers â”€â”€ */
+/* ── Helpers ── */
 function toSlug(n) {
   return n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-function computeRating(name) {
-  let h = 5381;
-  for (let i = 0; i < name.length; i++) h = ((h << 5) + h) ^ name.charCodeAt(i);
-  return (3.8 + (Math.abs(h) % 12) * 0.1).toFixed(1);
-}
-function getContentRating(poster) {
-  if (poster.categories.includes('mystery')) return { label: 'PEGI 18', note: 'Intense horror, dark supernatural themes, psychological violence' };
-  if (poster.categories.includes('action'))  return { label: 'PEGI 16', note: 'Action combat and intense dramatic sequences' };
-  if (poster.categories.includes('sports'))  return { label: 'PEGI 7',  note: 'Suitable for most players; some competitive intensity' };
-  if (poster.categories.includes('fantasy')) return { label: 'PEGI 16', note: 'Fantasy violence and mature mythological themes' };
-  return { label: 'PEGI 7', note: 'Suitable for most audiences' };
-}
-function getGameFaqs(poster) {
-  const specific = GAME_FAQS[poster.name];
-  const cat      = poster.categories[0] || 'fantasy';
-  const catFaqs  = CATEGORY_FAQS[cat] || CATEGORY_FAQS.fantasy;
-  return [...(specific || catFaqs), ...PLATFORM_FAQS];
 }
 function escHtml(s) {
   return String(s)
@@ -55,13 +41,14 @@ function genreHubUrl(cat) {
   if (cat === 'trending') return '/trending';
   return `/${cat}/`;
 }
-function metaDesc(desc, gameName, rating, pegi) {
+function metaDesc(desc, gameName, verified) {
   const clean = desc.replace(/['"]/g, '').replace(/\s+/g, ' ').trim();
-  const truncated = clean.length > 120 ? clean.slice(0, 120).replace(/\s\S*$/, '') + 'â€¦' : clean;
-  return `${gameName} game review â€” ${truncated} Editorial rating: ${rating}/5. ${pegi} rated.`;
+  const truncated = clean.length > 140 ? clean.slice(0, 140).replace(/\s\S*$/, '') + '…' : clean;
+  const verifiedNote = verified ? 'Provider and RTP verified where published.' : 'Provider/RTP could not be independently verified.';
+  return `${gameName} review — ${truncated} ${verifiedNote} 18+ real-money game.`;
 }
 
-/* â”€â”€ Build FAQ static HTML â”€â”€ */
+/* ── Build FAQ static HTML ── */
 function buildFaqHtml(faqs) {
   return faqs.map(f => `
     <div class="faq-item">
@@ -77,10 +64,14 @@ function buildFaqHtml(faqs) {
     </div>`).join('\n');
 }
 
-/* â”€â”€ Build static JSON-LD â”€â”€ */
-function buildSchema(poster, slug, desc, rating, contentRat, catLabel, faqs) {
+/* ── Build static JSON-LD ──
+   No Review/Rating block: we do not publish a numeric rating we did not
+   earn through actual, disclosed review methodology. A fabricated
+   aggregateRating here would be a structured-data policy violation on
+   top of being dishonest. */
+function buildSchema(poster, slug, desc, catLabel, faqs) {
   const pageUrl = `https://yono777hub.com/game/${slug}/`;
-  const imgUrl  = `https://yono777hub.com/${encodeURIComponent('Movie poster/' + poster.file)}`;
+  const imgUrl  = `https://yono777hub.com/Movie%20poster/${encodeURIComponent(poster.file)}`;
   const cat     = poster.categories[0] || 'trending';
 
   const videoGame = {
@@ -90,16 +81,10 @@ function buildSchema(poster, slug, desc, rating, contentRat, catLabel, faqs) {
     name: poster.name,
     description: desc,
     genre: poster.tags || [],
-    contentRating: contentRat.label,
     image: imgUrl,
     url: pageUrl,
     inLanguage: 'en-IN',
-    review: {
-      '@type': 'Review',
-      reviewBody: desc,
-      reviewRating: { '@type': 'Rating', ratingValue: rating, bestRating: '5', worstRating: '1' },
-      author: { '@type': 'Organization', name: 'Yono777Hub', url: 'https://yono777hub.com/' },
-    },
+    ...(poster.verified && poster.provider && !poster.provider.startsWith('Multiple') ? { publisher: { '@type': 'Organization', name: poster.provider } } : {}),
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -126,24 +111,34 @@ function buildSchema(poster, slug, desc, rating, contentRat, catLabel, faqs) {
   ].join('\n  ');
 }
 
-/* â”€â”€ Build info cards static HTML â”€â”€ */
-function buildInfoCards(poster, rating, contentRat, catLabel) {
-  const stars = 'â˜…'.repeat(Math.round(parseFloat(rating))) + 'â˜†'.repeat(5 - Math.round(parseFloat(rating)));
+/* ── Build info cards static HTML ──
+   No star rating: we don't publish a score we didn't earn. Card 1 shows
+   what we could actually verify (or says plainly that we couldn't). */
+function buildInfoCards(poster, catLabel) {
+  const typeLabel = GAME_TYPE_LABEL[poster.gameType] || GAME_TYPE_LABEL.unknown;
+  const factsBody = poster.verified
+    ? [
+        poster.provider ? `<strong>Provider:</strong> ${escHtml(poster.provider)}` : null,
+        poster.rtp ? `<strong>RTP:</strong> ${escHtml(poster.rtp)}` : null,
+        poster.volatility ? `<strong>Volatility:</strong> ${escHtml(poster.volatility)}` : null,
+        poster.maxWin ? `<strong>Max win:</strong> ${escHtml(poster.maxWin)}` : null,
+      ].filter(Boolean).join('<br />')
+    : `We could not independently verify this title's exact provider or published RTP/volatility. Treat figures you see elsewhere with caution and check your casino's own game info panel.`;
   const cards = [
     {
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
-      title: `Editorial Rating: ${rating}/5`,
-      body: `${escHtml(stars)} â€” Our editorial team rates <em>${escHtml(poster.name)}</em> ${rating} out of 5 for gameplay design, visual quality, and narrative depth.`,
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H3v9h6zM21 4h-6v16h6zM15 8H9v12h6z"/></svg>`,
+      title: `Game Facts — ${typeLabel}`,
+      body: factsBody,
     },
     {
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-      title: `Content Rating: ${contentRat.label}`,
-      body: `${escHtml(contentRat.note)}. Please review the age rating before playing with younger audiences.`,
+      title: CONTENT_RATING.label,
+      body: `${escHtml(CONTENT_RATING.note)}`,
     },
     {
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-      title: `Genre: ${catLabel}`,
-      body: `${escHtml(poster.name)} is part of our <strong>${escHtml(catLabel)}</strong> collection. Browse similar games in the recommendations below or explore the full collection on the homepage.`,
+      title: `Theme: ${catLabel}`,
+      body: `${escHtml(poster.name)} is part of our <strong>${escHtml(catLabel)}</strong>-themed collection — a cosmetic grouping by artwork/branding, not a gameplay difference. Browse similar games in the recommendations below.`,
     },
   ];
   return cards.map(c => `
@@ -154,30 +149,28 @@ function buildInfoCards(poster, rating, contentRat, catLabel) {
         </div>`).join('\n');
 }
 
-/* â”€â”€ Page tags HTML â”€â”€ */
-function buildTagsHtml(poster, contentRat) {
-  const tags = [...(poster.tags || []), contentRat.label];
+/* ── Page tags HTML ── */
+function buildTagsHtml(poster) {
+  const tags = [...(poster.tags || []), CONTENT_RATING.label];
   return tags.map(t => `<span class="tag">${escHtml(t)}</span>`).join('');
 }
 
-/* â”€â”€ Main page generator â”€â”€ */
+/* ── Main page generator ── */
 function buildGamePage(poster) {
   const slug       = toSlug(poster.name);
-  const desc       = DESCRIPTIONS[poster.name] || `An exciting game: ${poster.name}.`;
-  const rating     = computeRating(poster.name);
-  const contentRat = getContentRating(poster);
+  const desc       = composeDescription(poster);
   const cat        = poster.categories[0] || 'trending';
   const catLabel   = genreLabel(cat);
   const hubUrl     = genreHubUrl(cat);
   const pageUrl    = `https://yono777hub.com/game/${slug}/`;
   const imgSrc     = `/Movie poster/${poster.file}`;
-  const imgUrlEnc  = `https://yono777hub.com/${encodeURIComponent('Movie poster/' + poster.file)}`;
+  const imgUrlEnc  = `https://yono777hub.com/Movie%20poster/${encodeURIComponent(poster.file)}`;
   const faqs       = getGameFaqs(poster);
-  const schema     = buildSchema(poster, slug, desc, rating, contentRat, catLabel, faqs);
-  const infoCards  = buildInfoCards(poster, rating, contentRat, catLabel);
+  const schema     = buildSchema(poster, slug, desc, catLabel, faqs);
+  const infoCards  = buildInfoCards(poster, catLabel);
   const faqHtml    = buildFaqHtml(faqs);
-  const tagsHtml   = buildTagsHtml(poster, contentRat);
-  const descMeta   = metaDesc(desc, poster.name, rating, contentRat.label);
+  const tagsHtml   = buildTagsHtml(poster);
+  const descMeta   = metaDesc(desc, poster.name, poster.verified);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -213,7 +206,7 @@ function buildGamePage(poster) {
   <meta property="og:title" content="${escHtml(poster.name)} &mdash; Game Review | Yono777Hub" />
   <meta property="og:description" content="${escHtml(descMeta)}" />
   <meta property="og:image" content="${imgUrlEnc}" />
-  <meta property="og:image:alt" content="${escHtml(poster.name)} â€” Game cover art on Yono777Hub" />
+  <meta property="og:image:alt" content="${escHtml(poster.name)} — Game cover art on Yono777Hub" />
   <meta property="og:url" content="${pageUrl}" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -224,10 +217,9 @@ function buildGamePage(poster) {
   <!-- Schema -->
   ${schema}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-400.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-variable.woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body data-game="${slug}">
@@ -239,7 +231,7 @@ function buildGamePage(poster) {
     <div class="compliance-bar__inner">
       <svg class="compliance-bar__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <p class="compliance-bar__text">
-        <strong>18+ Only.</strong> Some games carry PEGI 18 ratings and contain mature content. This is an editorial game review platform â€” not a streaming or gambling service.
+        <strong>18+ Only.</strong> These are real-money casino, slot, and crash games. Yono777Hub is an independent editorial review site — we do not operate gambling, accept deposits, or process wagers ourselves.
         <a href="/content-guidelines">Content Guidelines &rarr;</a>
       </p>
       <button class="compliance-bar__close" id="complianceClose" aria-label="Dismiss notice"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -249,7 +241,7 @@ function buildGamePage(poster) {
   <!-- Topbar -->
   <header class="topbar" id="topbar" role="banner">
     <div class="topbar__inner">
-      <a href="/" class="brand" aria-label="Yono777Hub â€” Home">YONO<span class="num">777</span>HUB</a>
+      <a href="/" class="brand" aria-label="Yono777Hub — Home">YONO<span class="num">777</span>HUB</a>
       <nav class="topbar__nav" role="navigation" aria-label="Primary navigation">
         <a href="/trending">Trending</a>
         <a href="/fantasy/">Fantasy</a>
@@ -290,14 +282,14 @@ function buildGamePage(poster) {
     </ul>
     <div class="mobile-nav__foot">
       <a href="/yono777_SCHFQRY8DAS.apk" download="yono777_SCHFQRY8DAS.apk" class="btn btn--primary" style="width:100%;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download App</a>
-      <p class="mobile-nav__disclaimer">Game Review Platform &bull; 56+ Games Reviewed &bull; PEGI 18 Mature Content</p>
+      <p class="mobile-nav__disclaimer">Editorial Review Platform &bull; 56+ Real-Money Games Covered &bull; 18+</p>
     </div>
   </nav>
 
   <!-- Game Hero (static content for SEO + JS enrichment) -->
   <section class="game-hero" id="game-hero" role="region" aria-labelledby="game-title">
     <div class="game-hero__backdrop">
-      <img src="${escHtml(imgSrc)}" alt="${escHtml(poster.name)} â€” Game cover art" id="heroImg" class="game-hero__img" width="1920" height="1080" fetchpriority="high" />
+      <img src="${escHtml(imgSrc)}" alt="${escHtml(poster.name)} — Game cover art" id="heroImg" class="game-hero__img" width="1920" height="1080" fetchpriority="high" />
       <div class="game-hero__gradient"></div>
     </div>
     <div class="game-hero__content">
@@ -313,14 +305,14 @@ function buildGamePage(poster) {
       <div class="game-hero__tags" id="heroTags">${tagsHtml}</div>
       <p class="game-hero__desc" id="heroDesc">${escHtml(desc)}</p>
       <div class="game-hero__cta">
-        <a href="/yono777_SCHFQRY8DAS.apk" download="yono777_SCHFQRY8DAS.apk" class="btn btn--gold" id="watchBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-          Download Now
+        <a href="#about-game" class="btn btn--gold" id="watchBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Game Facts
         </a>
-        <a href="#about-game" class="btn btn--secondary">About This Game</a>
+        <a href="/responsible-play" class="btn btn--secondary">Responsible Gaming</a>
         <a href="/" class="btn btn--ghost" aria-label="Back to all games">&#8592; All Games</a>
       </div>
-      <p class="game-hero__disclaimer">Mature Content &bull; Player Discretion Advised</p>
+      <p class="game-hero__disclaimer">18+ &bull; Real-Money Gambling &bull; Independent Editorial Review</p>
     </div>
   </section>
 
@@ -354,8 +346,8 @@ function buildGamePage(poster) {
     <div class="footer__inner">
       <div class="footer__brand-col">
         <a href="/" class="brand brand--sm">YONO<span class="num">777</span>HUB</a>
-        <p class="footer__brand-desc">A premium game review and discovery platform. 56+ games reviewed across Fantasy, Action, Sports, Mystery, and Lifestyle genres.</p>
-        <span class="footer__badge-18">Editorial Game Reviews</span>
+        <p class="footer__brand-desc">An independent editorial review platform covering 56+ real-money casino, slot, and crash games, grouped into Fantasy, Action, Sports, Mystery, and Lifestyle themed collections.</p>
+        <span class="footer__badge-18">18+ &bull; Real-Money Games</span>
       </div>
       <div class="footer__col">
         <h3>Platform</h3>
@@ -389,7 +381,7 @@ function buildGamePage(poster) {
     </div>
     <div class="footer__bottom">
       <p class="footer__copy">
-        <small>&copy; <time datetime="2026">2026</time> Yono777Hub. All reviews are editorial opinion. Some titles carry PEGI 16+ or PEGI 18 ratings.</small>
+        <small>&copy; <time datetime="2026">2026</time> Yono777Hub. All reviews are independent editorial opinion, not paid placements. These are real-money games — 18+ only, play responsibly.</small>
       </p>
       <nav class="footer__legal-links" aria-label="Legal links">
         <a href="/privacy-policy">Privacy</a>
@@ -417,7 +409,7 @@ function buildGamePage(poster) {
 </html>`;
 }
 
-/* â”€â”€ Run â”€â”€ */
+/* ── Run ── */
 let created = 0;
 let skipped = 0;
 
@@ -433,7 +425,7 @@ for (const poster of ALL_POSTERS) {
   const html = buildGamePage(poster);
   fs.writeFileSync(outFile, html, 'utf8');
   created++;
-  console.log(`  âœ“  /game/${slug}/`);
+  console.log(`  ✓  /game/${slug}/`);
 }
 
 console.log(`\nDone. Created ${created} static game pages.`);

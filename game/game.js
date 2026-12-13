@@ -84,27 +84,26 @@ if (!poster) {
 
 /* ── Render game page ── */
 function renderGame(p) {
-  const desc    = DESCRIPTIONS[p.name] || `An exciting game: ${p.name}.`;
+  const desc    = composeDescription(p);
   const tagList = p.tags || [];
   const cat     = p.categories[0] || 'trending';
   const catLabel = cat.charAt(0).toUpperCase() + cat.slice(1);
   const imgSrc  = `${BASE}${encodeURIComponent(p.file)}`;
   const pageUrl = `https://yono777hub.com/game/${slug}/`;
 
-  const rating     = computeRating(p.name);
-  const contentRat = getContentRating(p);
-
   /* ─ Document meta ─ */
   document.title = `${p.name} — Game Review | Yono777Hub`;
-  setMeta('description',        `${p.name} game review on Yono777Hub. ${desc.slice(0, 110)}... Editorial rating: ${rating}/5. Age rating: ${contentRat.label}.`);
+  setMeta('description',        `${p.name} review on Yono777Hub. ${desc.slice(0, 130)}... ${CONTENT_RATING.label}.`);
   setOg('og:title',             `${p.name} — Game Review | Yono777Hub`);
-  setOg('og:description',       `Read our full review of ${p.name} on Yono777Hub. ${desc.slice(0, 120)}...`);
-  setOg('og:image',             `https://yono777hub.com/${encodeURIComponent('Movie poster/' + p.file)}`);
+  setOg('og:description',       `Read our review of ${p.name} on Yono777Hub. ${desc.slice(0, 120)}...`);
+  setOg('og:image',             `https://yono777hub.com/Movie%20poster/${encodeURIComponent(p.file)}`);
   setMeta('twitter:title',      `${p.name} — Game Review | Yono777Hub`);
-  setMeta('twitter:description',`${p.name} reviewed on Yono777Hub — ${catLabel} gaming. Editorial rating: ${rating}/5.`);
+  setMeta('twitter:description',`${p.name} reviewed on Yono777Hub — ${catLabel}-themed. ${CONTENT_RATING.label}.`);
   document.getElementById('canonicalLink').href = pageUrl;
 
-  /* ─ JSON-LD: VideoGame schema ─ */
+  /* ─ JSON-LD: VideoGame schema ─
+     No Review/Rating block: we do not publish a numeric rating we did
+     not earn through disclosed review methodology. */
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
@@ -112,16 +111,10 @@ function renderGame(p) {
     name: p.name,
     description: desc,
     genre: tagList,
-    contentRating: contentRat.label,
-    image: `https://yono777hub.com/${encodeURIComponent('Movie poster/' + p.file)}`,
+    image: `https://yono777hub.com/Movie%20poster/${encodeURIComponent(p.file)}`,
     url: pageUrl,
     inLanguage: 'en-IN',
-    review: {
-      '@type': 'Review',
-      reviewBody: desc,
-      reviewRating: { '@type': 'Rating', ratingValue: rating, bestRating: '5', worstRating: '1' },
-      author: { '@type': 'Organization', name: 'Yono777Hub', url: 'https://yono777hub.com/' },
-    },
+    ...(p.verified && p.provider && !p.provider.startsWith('Multiple') ? { publisher: { '@type': 'Organization', name: p.provider } } : {}),
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -151,30 +144,39 @@ function renderGame(p) {
   });
   const ratingTag = document.createElement('span');
   ratingTag.className = 'tag';
-  ratingTag.textContent = contentRat.label;
+  ratingTag.textContent = CONTENT_RATING.label;
   heroTags.appendChild(ratingTag);
 
   /* ─ Breadcrumb ─ */
   document.getElementById('breadcrumbCat').textContent  = catLabel;
   document.getElementById('breadcrumbGame').textContent = p.name;
 
-  /* ─ Info cards (game review metadata) ─ */
-  const stars = '★'.repeat(Math.round(parseFloat(rating))) + '☆'.repeat(5 - Math.round(parseFloat(rating)));
+  /* ─ Info cards (game review metadata) ─
+     No star rating: we don't publish a score we didn't earn. */
+  const typeLabel = GAME_TYPE_LABEL[p.gameType] || GAME_TYPE_LABEL.unknown;
+  const factsBody = p.verified
+    ? [
+        p.provider ? `<strong>Provider:</strong> ${escHtml(p.provider)}` : null,
+        p.rtp ? `<strong>RTP:</strong> ${escHtml(p.rtp)}` : null,
+        p.volatility ? `<strong>Volatility:</strong> ${escHtml(p.volatility)}` : null,
+        p.maxWin ? `<strong>Max win:</strong> ${escHtml(p.maxWin)}` : null,
+      ].filter(Boolean).join('<br />')
+    : `We could not independently verify this title's exact provider or published RTP/volatility. Treat figures you see elsewhere with caution and check your casino's own game info panel.`;
   const infoCards = [
     {
-      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
-      title: `Editorial Rating: ${rating}/5`,
-      body: `${stars} — Our editorial team rates <em>${escHtml(p.name)}</em> ${rating} out of 5 for gameplay design, visual quality, and narrative depth.`,
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H3v9h6zM21 4h-6v16h6zM15 8H9v12h6z"/></svg>',
+      title: `Game Facts — ${typeLabel}`,
+      body: factsBody,
     },
     {
       icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-      title: `Content Rating: ${contentRat.label}`,
-      body: contentRat.note + '. Please review the age rating before playing with younger audiences.',
+      title: CONTENT_RATING.label,
+      body: CONTENT_RATING.note,
     },
     {
       icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
-      title: `Genre: ${catLabel}`,
-      body: `${escHtml(p.name)} is part of our <strong>${catLabel}</strong> collection. Browse similar games in the recommendations below or explore the full collection on our homepage.`,
+      title: `Theme: ${catLabel}`,
+      body: `${escHtml(p.name)} is part of our <strong>${catLabel}</strong>-themed collection — a cosmetic grouping by artwork/branding, not a gameplay difference. Browse similar games in the recommendations below.`,
     },
   ];
 

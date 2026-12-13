@@ -21,8 +21,8 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 const urls = [
   /* Core pages */
-  { loc: 'https://yono777hub.com/homepage',           priority: '1.0', changefreq: 'weekly'  },
-  { loc: 'https://yono777hub.com/trending',           priority: '0.9', changefreq: 'weekly'  },
+  { loc: 'https://yono777hub.com/homepage/',           priority: '1.0', changefreq: 'weekly'  },
+  { loc: 'https://yono777hub.com/trending/',           priority: '0.9', changefreq: 'weekly'  },
 
   /* Genre hub pages */
   { loc: 'https://yono777hub.com/fantasy/',           priority: '0.9', changefreq: 'weekly'  },
@@ -32,13 +32,14 @@ const urls = [
   { loc: 'https://yono777hub.com/lifestyle/',         priority: '0.9', changefreq: 'weekly'  },
 
   /* Editorial / support pages */
-  { loc: 'https://yono777hub.com/faq',                priority: '0.7', changefreq: 'monthly' },
-  { loc: 'https://yono777hub.com/contact',            priority: '0.6', changefreq: 'monthly' },
-  { loc: 'https://yono777hub.com/content-guidelines', priority: '0.5', changefreq: 'monthly' },
-  { loc: 'https://yono777hub.com/responsible-play',   priority: '0.4', changefreq: 'monthly' },
-  { loc: 'https://yono777hub.com/privacy-policy',     priority: '0.3', changefreq: 'yearly'  },
-  { loc: 'https://yono777hub.com/terms',              priority: '0.3', changefreq: 'yearly'  },
-  { loc: 'https://yono777hub.com/cookie-policy',      priority: '0.3', changefreq: 'yearly'  },
+  { loc: 'https://yono777hub.com/faq/',                priority: '0.7', changefreq: 'monthly' },
+  { loc: 'https://yono777hub.com/contact/',            priority: '0.6', changefreq: 'monthly' },
+  { loc: 'https://yono777hub.com/content-guidelines/', priority: '0.5', changefreq: 'monthly' },
+  { loc: 'https://yono777hub.com/download/',           priority: '0.6', changefreq: 'monthly' },
+  { loc: 'https://yono777hub.com/responsible-play/',   priority: '0.5', changefreq: 'monthly' },
+  { loc: 'https://yono777hub.com/privacy-policy/',     priority: '0.3', changefreq: 'yearly'  },
+  { loc: 'https://yono777hub.com/terms/',              priority: '0.3', changefreq: 'yearly'  },
+  { loc: 'https://yono777hub.com/cookie-policy/',      priority: '0.3', changefreq: 'yearly'  },
 
   /* 56 individual game review pages */
   ...ALL_POSTERS.map(p => ({

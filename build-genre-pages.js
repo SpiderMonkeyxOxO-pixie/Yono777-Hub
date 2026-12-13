@@ -1,21 +1,21 @@
-﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   YONO777HUB â€” build-genre-pages.js
+﻿/* ═══════════════════════════════════════════════════════════════
+   YONO777HUB — build-genre-pages.js
    Generates 5 genre hub pages:
      fantasy/index.html, action/index.html, mystery/index.html
      sports/index.html, lifestyle/index.html
    Run: node build-genre-pages.js
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+═══════════════════════════════════════════════════════════════ */
 
 const fs   = require('fs');
 const path = require('path');
 
-/* â”€â”€ Load game data â”€â”€ */
+/* ── Load game data ── */
 const tmpFile = path.join(__dirname, '_tmp_data_build2.js');
 const dataCode = fs.readFileSync(path.join(__dirname, 'game/data.js'), 'utf8');
 fs.writeFileSync(tmpFile,
-  dataCode + '\nmodule.exports = { ALL_POSTERS, DESCRIPTIONS };'
+  dataCode + '\nmodule.exports = { ALL_POSTERS, composeDescription };'
 );
-const { ALL_POSTERS, DESCRIPTIONS } = require(tmpFile);
+const { ALL_POSTERS, composeDescription } = require(tmpFile);
 fs.unlinkSync(tmpFile);
 
 function toSlug(n) {
@@ -25,105 +25,105 @@ function escHtml(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
-/* â”€â”€ Genre definitions â”€â”€ */
+/* ── Genre definitions ──
+   These are thematic groupings of real-money slot/crash/table games by
+   artwork and branding, not fictional literary genres. Rewritten to
+   stop implying narrative content, PEGI classification, or "editorial
+   scores" that were never real. */
 const GENRES = [
   {
     slug: 'fantasy',
     label: 'Fantasy',
-    title: '17 Fantasy &amp; Mythology Games â€” 2026 Reviews | Yono777Hub',
-    description: '17 fantasy &amp; mythology games reviewed and PEGI-rated by Yono777Hub â€” from Greek Olympus to Javanese legend. Editorial scores, content guidance, full reviews.',
-    intro: `Fantasy gaming at its finest draws from the oldest human traditions â€” mythology, legend, and the sacred. At Yono777Hub, our Fantasy collection curates the most ambitious mythology-based and world-building games across every tradition: Greek, Norse, Egyptian, Javanese, Chinese, and beyond.
+    title: 'Fantasy-Themed Slot &amp; Casino Game Reviews | Yono777Hub',
+    description: 'Fantasy and mythology-themed real-money slots reviewed by Yono777Hub — Greek, Norse, Egyptian, Javanese and other traditions used as slot artwork. Provider, RTP, and volatility where we could verify them.',
+    intro: `This collection groups real-money slot games that use fantasy and mythology imagery — Greek, Norse, Egyptian, Javanese, Chinese, and other traditions — as their visual theme. The theme is cosmetic: it describes the artwork and branding on top of standard slot mechanics (reels, paylines, RTP), not a story.
 
-Each title in our Fantasy collection is selected for its commitment to genuine world-building, mythological authenticity, and narrative ambition. These are not generic fantasy adventures â€” they are games that treat their source traditions with scholarly respect and creative flair, delivering experiences that feel both ancient and alive.
+For each title, we try to confirm the real game studio, published RTP, volatility, and core mechanic through independent research. Where we could verify a specific match to a real published game, we say so and cite what we found. Where we could not, we say that plainly instead of guessing.
 
-From the divine chaos of Gates of Olympus to the Javanese warrior mythology of Gates of Gatotkaca, from the Norse maritime legend of Power of the Kraken to the Egyptian court intrigue of Gorgeous Cleopatra, our Fantasy reviews give you the full editorial picture: gameplay design, visual quality, mythological accuracy, PEGI rating, and an honest assessment of whether the game earns its ambitions.`,
-    schemaDescription: 'A curated collection of editorial reviews for fantasy games on Yono777Hub â€” mythology-rich epics, divine world games, and legendary creature adventures across Greek, Norse, Egyptian, Javanese, Chinese, and other world traditions.',
+These are real-money gambling products. Figures shown (RTP, volatility, max win) come from third-party aggregators rather than operators directly, and individual casinos can configure different RTPs for the same game — always check your casino's own in-game information panel before playing.`,
+    schemaDescription: 'Reviews of fantasy and mythology-themed real-money slot games on Yono777Hub, with provider, RTP, and volatility information where independently verified.',
   },
   {
     slug: 'action',
     label: 'Action',
-    title: '23 Action Games Reviewed &amp; PEGI-Rated | Yono777Hub',
-    description: '23 action games reviewed by Yono777Hub â€” military dramas, martial arts epics, and crime thrillers, rated for authenticity, dramatic purpose, and PEGI guidance.',
-    intro: `Action gaming earns its name when the action serves a story. Yono777Hub's Action collection selects games where the gameplay sequences are not spectacle for their own sake but the dramatic expression of character, stakes, and consequence.
+    title: 'Action-Themed Slot &amp; Crash Game Reviews | Yono777Hub',
+    description: 'Action and combat-themed real-money slots and crash games reviewed by Yono777Hub — provider, RTP, and volatility where we could verify them.',
+    intro: `This collection groups real-money slot and crash games that use action and combat imagery as their visual theme. As with our other collections, the theme is artwork and branding on top of standard gambling mechanics — not a narrative video game.
 
-Our editorial approach to action reviews goes deeper than a combat system analysis. We assess whether the action sequences are designed with purpose, whether the game's dramatic investment earns the violence it depicts, and whether the player comes away feeling the weight of what they have experienced.
+We research each title's real provider and published RTP/volatility where that information exists publicly, and mark clearly which titles we could not confirm rather than attributing them to a provider we aren't sure made them.
 
-The Action collection spans an extraordinary range: military dramas built with real special-forces consultation (Onslaught), martial arts epics derived from documented historical fighting traditions (Realm of Honor), crime thrillers with genuine moral complexity (CrashX, Yakuza Honor), and creature adventures crafted with scientific rigour (Jurassic Kingdom, The Pride Lands). What they share is the conviction that action, at its best, is an argument â€” not a product.`,
-    schemaDescription: 'Editorial reviews of action games on Yono777Hub â€” military dramas, martial arts epics, crime thrillers, vehicle action, and creature adventures, reviewed for gameplay authenticity and dramatic purpose.',
+These are real-money gambling products, not story-driven games. Please check your casino's own game information panel for figures that apply to your account, since published RTP/volatility can vary by operator.`,
+    schemaDescription: 'Reviews of action and combat-themed real-money slot and crash games on Yono777Hub, with provider, RTP, and volatility information where independently verified.',
   },
   {
     slug: 'mystery',
     label: 'Mystery',
-    title: 'Mystery &amp; Horror Game Reviews â€” Psychological, Supernatural &amp; Noir | Yono777Hub',
-    description: 'Yono777Hub\'s Mystery & Horror game reviews â€” atmospheric horror, supernatural thrillers, and psychological noir. In-depth editorial analysis, PEGI 18 content guidance.',
-    intro: `Horror and mystery meet at the point where the known world becomes unreliable. Yono777Hub's Mystery collection brings together atmospheric horror, supernatural thrillers, psychological noir, and archaeological dread â€” curated for players who want games that disturb, unsettle, and haunt long after the final level.
+    title: 'Horror &amp; Mystery-Themed Slot Game Reviews | Yono777Hub',
+    description: 'Horror and mystery-themed real-money slots reviewed by Yono777Hub — provider, RTP, and volatility where we could verify them.',
+    intro: `This collection groups real-money slot games that use horror and mystery imagery as their visual theme — crypts, dark supernatural art, psychological horror motifs. Unlike narrative horror games, none of this theming changes the underlying gambling mechanic or odds; it's cosmetic branding on a slot reel.
 
-Our Mystery reviews take horror seriously as an artistic form. We assess dread over shock, atmosphere over spectacle, and thematic depth over surface scares. The finest entries in our Mystery collection â€” Darkness, Franken, Nightfall Hunting, Tower â€” are works of genuine formal ambition that earn their PEGI 18 ratings through the weight of their ideas, not just their content.
+We research each title's real provider and published RTP/volatility where it exists publicly. Several titles in this collection could not be matched to a confirmed real product despite research — we mark those plainly rather than inventing plausible-sounding details.
 
-The collection ranges from the procedural biosafety thriller of Infected Zone to the ancient horror of Mummy and Cursed Crypt, from the supernatural noir of Limbo Rider to the concept thriller architecture of Tower. These are games designed to make you feel genuinely afraid â€” not of monsters, but of what the monsters represent.`,
-    schemaDescription: 'Editorial reviews of mystery and horror games on Yono777Hub â€” psychological horror, supernatural thrillers, archaeological horror, noir, and existential dread, reviewed for atmosphere, thematic depth, and content rating.',
+These are real-money gambling products. Published RTP/volatility figures can be configured differently by individual casinos — always check your own casino's game information panel.`,
+    schemaDescription: 'Reviews of horror and mystery-themed real-money slot games on Yono777Hub, with provider, RTP, and volatility information where independently verified.',
   },
   {
     slug: 'sports',
     label: 'Sports',
-    title: 'Sports Game Reviews â€” Drama, Authenticity &amp; Athletic Storytelling | Yono777Hub',
-    description: 'Yono777Hub\'s Sports game reviews â€” horse racing, motorsport, football, aviation, and more. Editorial picks focused on athletic authenticity and genuine dramatic storytelling.',
-    intro: `The finest sports games are not simulations â€” they are character studies that happen to take place in sporting arenas. Yono777Hub's Sports collection selects games where athletic competition is the lens through which genuinely human stories are told: stories of obsession, failure, comeback, and the specific courage that sport requires.
+    title: 'Sports-Themed Casino &amp; Virtual Sports Game Reviews | Yono777Hub',
+    description: 'Sports-themed real-money games reviewed by Yono777Hub — including virtual-sports betting formats (penalty shootouts, horse racing) and sports-themed slots.',
+    intro: `This collection groups real-money games themed around sports — including both sports-themed slots and virtual-sports betting formats like penalty-shootout and horse-racing products. These are gambling products, not sports simulations, and any sports branding belongs to the game studio or operator, not to any real athlete, team, or league.
 
-Our editorial approach to sports reviews prioritises authenticity and dramatic purpose. We work with titles that use real-world reference, consult actual athletes and sports specialists, and treat their sporting worlds with the same documentary rigour that the best non-fiction sports writing brings to its subjects.
+We research each title's real provider and published odds/RTP information where it exists publicly, and mark clearly where we could not confirm a specific match to a real product — several virtual-sports formats (like "Penalty Shootout" or "Horse Race") are offered by multiple different providers under similar names, so figures vary by which version you actually play.
 
-From the compressed tension of Penalty Shootout (ninety seconds expanded into a complete human portrait) to the fourteen months of real aerial reference behind Aviator's flight sequences, from the documentary honesty of Horse Race's racing world to the kinetic underground circuit authenticity of CrashX, our Sports collection covers the full range of what sports gaming can achieve when it takes its subjects seriously.`,
-    schemaDescription: 'Editorial reviews of sports games on Yono777Hub â€” horse racing, football, aviation, motorsport, fishing adventure, and athletic drama, reviewed for sporting authenticity and narrative quality.',
+These are real-money gambling products — check your casino's own game information for the exact terms that apply to your account.`,
+    schemaDescription: 'Reviews of sports-themed real-money slot and virtual-sports games on Yono777Hub, with provider and RTP information where independently verified.',
   },
   {
     slug: 'lifestyle',
     label: 'Lifestyle',
-    title: '11 Lifestyle &amp; Music Games, Reviewed (2026) | Yono777Hub',
-    description: '11 lifestyle &amp; music games reviewed by Yono777Hub â€” comedy, culture, and character-driven stories rated for warmth, authenticity, and PEGI age guidance.',
-    intro: `Lifestyle gaming explores how people live â€” how they find joy, make music, share food, build friendship, and navigate the ordinary and extraordinary moments of human experience. Yono777Hub's Lifestyle collection curates the games that do this with genuine warmth, cultural specificity, and creative ambition.
+    title: 'Lighter-Themed Real-Money Slot Game Reviews | Yono777Hub',
+    description: 'Music, comedy, and everyday-life themed real-money slots reviewed by Yono777Hub — provider, RTP, and volatility where we could verify them.',
+    intro: `This collection groups real-money slot games with lighter, playful theming — music, comedy, food, and everyday-life imagery. The "Lifestyle" label describes the visual theme only; mechanically, these work the same way as any other slot (reels, paylines, RTP) and are gambling products regardless of how they're themed.
 
-These are not simple casual games. Hip Hop Panda is a media-ecology satire constructed around genuinely extraordinary hip-hop music. Oh My Girls is a coming-of-age musical game of rare emotional specificity. Money Mania is a precisely observed comedy about the way money distorts moral reasoning. Fruits is a three-year visual journey through the cultural and cosmological significance of botanical life. The common thread is that all of them take their subjects â€” and their players â€” seriously.
+We research each title's real provider and published RTP/volatility where it exists publicly, and say plainly when we could not confirm a specific match.
 
-Our Lifestyle reviews assess cultural authenticity, the quality of original music where applicable, comedy design, emotional honesty, and whether the game earns its warmth through genuine observation or merely assumes it.`,
-    schemaDescription: 'Editorial reviews of lifestyle and music games on Yono777Hub â€” comedy adventures, music dramas, food-centred narratives, cultural celebrations, and slice-of-life storytelling, reviewed for cultural authenticity and warmth.',
+These are real-money gambling products. Published figures can vary by operator — check your own casino's game information panel before playing.`,
+    schemaDescription: 'Reviews of lighter, lifestyle-themed real-money slot games on Yono777Hub, with provider, RTP, and volatility information where independently verified.',
   },
 ];
 
-/* â”€â”€ Genre FAQ per genre â”€â”€ */
+/* ── Genre FAQ per genre — rewritten to describe real thematic slot
+   groupings, not fictional genre/movie framing. ── */
 const GENRE_FAQS = {
   fantasy: [
-    { q: 'What kinds of fantasy games does Yono777Hub review?', a: 'Our Fantasy collection focuses on mythology-based games and world-building epics. We review titles that draw from documented historical traditions â€” Greek, Norse, Egyptian, Javanese, Chinese, and others â€” alongside original fantasy worlds built with comparable ambition and depth.' },
-    { q: 'Are the mythology elements in Yono777Hub Fantasy games accurate?', a: 'Mythology accuracy is a central part of our Fantasy game reviews. We assess whether games treat their source traditions with scholarly respect and clearly distinguish between historically informed world-building and creative invention. Our editorial reviews note where games align with or diverge from documented mythological sources.' },
-    { q: 'What PEGI ratings do Fantasy games on Yono777Hub carry?', a: 'Most Fantasy titles carry PEGI 16 ratings for fantasy violence, supernatural content, and mature thematic material. A small number of mythology games dealing with intense supernatural horror or graphic content carry PEGI 18. Each game page includes a detailed content rating and specific guidance.' },
-    { q: 'Which Fantasy games should I play first on Yono777Hub?', a: 'We recommend starting with Gates of Olympus (Greek mythology epic), Gates of Gatotkaca (Javanese mythology), Power of the Kraken (Norse maritime legend), or Dragon Hatch (original dragon fantasy with Eastern and Western influences). All four are reviewed in full on their individual game pages.' },
+    { q: 'What kinds of games are in the Fantasy collection?', a: 'Real-money slots that use fantasy and mythology imagery as their visual theme — Greek, Norse, Egyptian, Javanese, Chinese, and other traditions. The theme is artwork and branding, not a story.' },
+    { q: 'Are the provider and RTP figures on these pages official?', a: 'Where we show them, these figures come from third-party aggregators, not always the operator directly, and individual casinos can configure different RTPs for the same game. We mark titles we could not verify rather than guessing.' },
+    { q: 'Why do some games in this collection say "provider unconfirmed"?', a: 'Many slot titles reuse generic theme names across different, unrelated studios. Where we could not confidently match a title to one specific published game, we say so rather than attributing it to a provider we are not sure made it.' },
   ],
   action: [
-    { q: 'What types of Action games does Yono777Hub specialise in reviewing?', a: 'Our Action collection spans military drama, martial arts epics, crime thriller, vehicle-based action, supernatural action, and creature adventure. We prioritise games with strong narrative foundations â€” where the action sequences serve a story rather than existing purely as spectacle.' },
-    { q: 'Are Action games on Yono777Hub suitable for all players?', a: 'Action titles range from PEGI 7 adventure games to PEGI 18 military dramas. Each game page includes a detailed content rating covering combat intensity, thematic complexity, and specific content advisories. Most of our Action collection carries PEGI 16 for action combat and intense sequences.' },
-    { q: 'How does Yono777Hub rate action game quality?', a: 'Our editorial ratings for Action games assess combat design quality, gameplay authenticity (including real-world consultation where relevant), narrative coherence, pacing, and whether the action sequences carry genuine dramatic purpose. A high rating means the game earns its action through story and character investment.' },
-    { q: 'Which Action games are most highly rated on Yono777Hub?', a: 'Our most acclaimed Action titles include Onslaught (special forces military drama, built with real consultation), Realm of Honor (warrior code drama with historically derived combat), Jurassic Kingdom (palaeontologically accurate creature adventure), and Yakuza Honor (Tokyo crime drama with Scorsese-level character depth).' },
+    { q: 'What kinds of games are in the Action collection?', a: 'Real-money slots and crash games that use combat and action imagery as their visual theme — again, artwork and branding on top of standard gambling mechanics.' },
+    { q: 'Are these story-driven games?', a: 'No. Every title here is a real-money casino, slot, or crash product. Any action theming is cosmetic and does not add narrative content or change the underlying odds.' },
+    { q: 'How does Yono777Hub verify provider and RTP details?', a: 'We research each title independently and cite what we find. Where sources conflict (which happens often with RTP figures across aggregator sites), we note that explicitly instead of presenting one number as definitive.' },
   ],
   mystery: [
-    { q: 'How does Yono777Hub distinguish Mystery from Horror games?', a: 'We treat mystery and horror as a continuous spectrum. Mystery games centre on investigation, deduction, and revelation; horror games centre on dread, fear, and the uncanny. Many of our strongest titles combine both â€” which we describe as dark mystery. The distinction matters less than the quality of the unsettling.' },
-    { q: 'Do Mystery game reviews on Yono777Hub contain spoilers?', a: 'All our reviews are written with strict spoiler discipline. We describe premise, atmosphere, and tone without revealing plot resolutions, twist endings, or mystery solutions. Our editorial policy is to give you enough to make an informed decision without compromising your play experience.' },
-    { q: 'How intense is the horror content in Yono777Hub Mystery games?', a: 'Horror intensity varies considerably. Each game page includes specific horror-intensity descriptions alongside general PEGI ratings â€” ranging from atmospheric suspense and cerebral dread through to intense psychological horror and content not suitable for sensitive players. All PEGI 18 titles are explicitly noted.' },
-    { q: 'Which Mystery games are most highly rated on Yono777Hub?', a: 'Our most acclaimed Mystery titles include Darkness (available-light psychological horror, masterwork of atmospheric dread), Nightfall Hunting (Finnish forest supernatural thriller of extraordinary formal discipline), Tower (concept thriller that builds to a conclusion of staggering philosophical implication), and Franken (philosophically serious Shelley adaptation in a bioethics setting).' },
+    { q: 'What kinds of games are in the Mystery collection?', a: 'Real-money slots that use horror and mystery imagery as their visual theme — crypts, dark supernatural art, psychological horror motifs. This is cosmetic branding on a slot reel, not a narrative horror game.' },
+    { q: 'Does the horror theming affect the odds or mechanics?', a: 'No. Theme and mechanics are independent. A game with dark horror artwork plays the same way, mechanically, as any other slot of the same type.' },
+    { q: 'Why are several titles in this collection marked unverified?', a: 'Despite research, we could not confirm a specific real provider or published RTP for some titles. We’d rather tell you that plainly than invent a plausible-sounding number.' },
   ],
   sports: [
-    { q: 'Does Yono777Hub review sports simulations or narrative sports games?', a: 'Our Sports collection includes both narrative-driven sports games and titles inspired by real sporting events and real athletes. We clearly distinguish between the two in each review, including notes on authenticity and creative licence for games based on documented sporting history.' },
-    { q: 'What sporting disciplines are covered in the Yono777Hub Sports collection?', a: 'Our Sports collection covers horse racing, thoroughbred competition, World Cup football, underground motorsport, supersonic aviation, open-ocean fishing adventure, hunting, competitive rodeo, kangaroo-based outback action, and a biomechanically precise penalty shootout drama. We actively seek underrepresented sporting traditions.' },
-    { q: 'How does Yono777Hub assess sports game authenticity?', a: 'Our Sports reviews evaluate the technical accuracy of athletic depiction, the authenticity of sporting culture portrayed, real-world consultation credits (athletes, coaches, sports scientists), emotional impact, and for games based on real events, the degree of historical fidelity and where creative licence has been taken.' },
-    { q: 'Which Sports games are most acclaimed on Yono777Hub?', a: 'Standout titles include Penalty Shootout (World Cup penalty drama that turns 90 seconds into a complete human portrait), Aviator (supersonic test-pilot drama with 14 months of real aerial reference), Horse Race (thoroughbred underdog story of genuine emotional depth), and CrashX (underground motorsport infiltration thriller compared to Michael Mann\'s Heat).' },
+    { q: 'What kinds of games are in the Sports collection?', a: 'Real-money sports-themed slots and virtual-sports betting formats, such as penalty-shootout and horse-racing products. These are gambling products, not sports simulations.' },
+    { q: 'Is Yono777Hub affiliated with any league, team, or athlete?', a: 'No. Any sports branding in these games belongs to the game studio or operator, not to Yono777Hub, and implies no endorsement by any real athlete, team, or league.' },
+    { q: 'Why do virtual-sports titles like "Penalty Shootout" have no single RTP listed?', a: 'Several providers (e.g. Pragmatic Play, NSoft, Evoplay) each publish a similarly-named virtual-sports product with different mechanics and RTP. Without knowing exactly which version you’re playing, we can’t cite one figure as correct.' },
   ],
   lifestyle: [
-    { q: 'What does Lifestyle mean in the Yono777Hub context?', a: 'Our Lifestyle collection encompasses music games, comedy adventures, food-centred narratives, cultural celebrations, biographical dramas, and slice-of-life stories. These are games that explore how people live, celebrate, create, and find meaning â€” with genuine warmth, cultural specificity, and creative ambition.' },
-    { q: 'Are Lifestyle games on Yono777Hub suitable for all ages?', a: 'Most Lifestyle titles carry PEGI 7 ratings and are suitable for general audiences, though some deal with mature relationship themes and carry higher ratings. Individual game pages include detailed content ratings. The Lifestyle collection is generally our most family-accessible genre.' },
-    { q: 'What makes Lifestyle games worth playing?', a: 'The finest Lifestyle games offer genuine windows into worlds and ways of living most players would never otherwise encounter. Hip Hop Panda is a media-ecology comedy with extraordinary original music. Fruits is a three-year visual journey through botanical cosmology. Idol Rush is an unflinching music competition drama with live-recorded performances throughout. These games enrich as much as they entertain.' },
-    { q: 'Which Lifestyle games are most acclaimed on Yono777Hub?', a: 'Our most celebrated Lifestyle titles include Hip Hop Panda (infectiously funny global media satire with genuinely extraordinary original music), Oh My Girls (emotionally precise coming-of-age music game), Idol Rush (documentary-honest music competition drama), and Fruits (meditative visual journey through the cultural significance of botanical life across six ecosystems).' },
+    { q: 'What kinds of games are in the Lifestyle collection?', a: 'Real-money slots with lighter, playful theming — music, comedy, food, and everyday-life imagery. Mechanically these work the same as any other slot of the same type.' },
+    { q: 'Why review games with playful branding?', a: 'Because they’re still real-money gambling products readers may encounter and want accurate information about — provider and RTP matter the same way regardless of theme.' },
+    { q: 'Are RTP figures the same across all casinos for a given title?', a: 'Not necessarily. Providers sometimes publish multiple configurable RTP variants for the same game, and individual operators choose which variant to offer — always check your own casino’s game information panel.' },
   ],
 };
 
-/* â”€â”€ Build a genre page â”€â”€ */
+/* ── Build a genre page ── */
 function buildGenrePage(genre) {
   const games = ALL_POSTERS.filter(p => p.categories.includes(genre.slug));
   const faqs  = GENRE_FAQS[genre.slug] || [];
@@ -133,7 +133,7 @@ function buildGenrePage(genre) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     '@id': pageUrl,
-    name: genre.title.replace(/&amp;/g, '&').replace(/&mdash;/g, 'â€”'),
+    name: genre.title.replace(/&amp;/g, '&').replace(/&mdash;/g, '—'),
     description: genre.schemaDescription,
     url: pageUrl,
     inLanguage: 'en-IN',
@@ -159,14 +159,14 @@ function buildGenrePage(genre) {
 
   const gameCards = games.map(p => {
     const slug = toSlug(p.name);
-    const desc = DESCRIPTIONS[p.name] || '';
-    const snippet = desc.length > 100 ? desc.slice(0, 100).replace(/\s\S*$/, '') + 'â€¦' : desc;
+    const desc = composeDescription(p);
+    const snippet = desc.length > 100 ? desc.slice(0, 100).replace(/\s\S*$/, '') + '…' : desc;
     return `
         <a class="genre-game-card" href="/game/${slug}/" title="${escHtml(p.name)}">
           <div class="genre-game-card__img-wrap">
             <img
               src="/Movie poster/thumb/${escHtml(p.file)}"
-              alt="${escHtml(p.name)} â€” Game cover art"
+              alt="${escHtml(p.name)} — Game cover art"
               loading="lazy"
               decoding="async"
               width="175"
@@ -239,9 +239,9 @@ ${JSON.stringify(schemaCollectionPage, null, 2)}
 ${JSON.stringify(schemaFAQ, null, 2)}
 </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-400.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-variable.woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
@@ -252,7 +252,7 @@ ${JSON.stringify(schemaFAQ, null, 2)}
     <div class="compliance-bar__inner">
       <svg class="compliance-bar__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <p class="compliance-bar__text">
-        <strong>Content Notice:</strong> Some games carry <strong>PEGI 18</strong> ratings for mature content. Player discretion is advised.
+        <strong>18+ Only.</strong> These are real-money casino, slot, and crash games. Yono777Hub is an independent editorial review site — we do not operate gambling, accept deposits, or process wagers ourselves.
         <a href="/content-guidelines">Content Guidelines &rarr;</a>
       </p>
       <button class="compliance-bar__close" id="complianceClose" aria-label="Dismiss notice"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -261,7 +261,7 @@ ${JSON.stringify(schemaFAQ, null, 2)}
 
   <header class="topbar" id="topbar" role="banner">
     <div class="topbar__inner">
-      <a href="/" class="brand" aria-label="Yono777Hub â€” Home">YONO<span class="num">777</span>HUB</a>
+      <a href="/" class="brand" aria-label="Yono777Hub — Home">YONO<span class="num">777</span>HUB</a>
       <nav class="topbar__nav" role="navigation" aria-label="Primary navigation">
         <a href="/trending">Trending</a>
         <a href="/fantasy/" ${genre.slug === 'fantasy' ? 'aria-current="page"' : ''}>Fantasy</a>
@@ -355,7 +355,7 @@ ${JSON.stringify(schemaFAQ, null, 2)}
     <div class="footer__inner">
       <div class="footer__brand-col">
         <a href="/" class="brand brand--sm">YONO<span class="num">777</span>HUB</a>
-        <p class="footer__brand-desc">A premium game review and discovery platform. 56+ games reviewed across Fantasy, Action, Sports, Mystery, and Lifestyle genres.</p>
+        <p class="footer__brand-desc">An independent editorial review platform covering 56+ real-money casino, slot, and crash games, grouped into Fantasy, Action, Sports, Mystery, and Lifestyle themed collections.</p>
       </div>
       <div class="footer__col">
         <h3>Platform</h3>
@@ -389,7 +389,7 @@ ${JSON.stringify(schemaFAQ, null, 2)}
     </div>
     <div class="footer__bottom">
       <p class="footer__copy">
-        <small>&copy; <time datetime="2026">2026</time> Yono777Hub. All reviews are editorial opinion. Some titles carry PEGI 16+ or PEGI 18 ratings.</small>
+        <small>&copy; <time datetime="2026">2026</time> Yono777Hub. All reviews are independent editorial opinion, not paid placements. These are real-money games — 18+ only, play responsibly.</small>
       </p>
       <nav class="footer__legal-links" aria-label="Legal links">
         <a href="/privacy-policy">Privacy</a>
@@ -456,12 +456,12 @@ ${JSON.stringify(schemaFAQ, null, 2)}
 </html>`;
 }
 
-/* â”€â”€ Run â”€â”€ */
+/* ── Run ── */
 for (const genre of GENRES) {
   const dir = path.join(__dirname, genre.slug);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), buildGenrePage(genre), 'utf8');
-  console.log(`  âœ“  /${genre.slug}/  (${ALL_POSTERS.filter(p => p.categories.includes(genre.slug)).length} games)`);
+  console.log(`  ✓  /${genre.slug}/  (${ALL_POSTERS.filter(p => p.categories.includes(genre.slug)).length} games)`);
 }
 console.log('\nDone. Created 5 genre hub pages.');
 

@@ -1,6 +1,21 @@
 # Cloudflare Pages / Netlify-style redirects for yono777hub.com
 # https://developers.cloudflare.com/pages/configuration/redirects/
 
+# Canonical single-hop redirects — these replace the meta-refresh stub pages
+# (index.html, homepage.html, etc.) as the actual redirect mechanism, so every
+# flat URL below resolves in exactly one 301 hop instead of a 2-hop chain.
+/ /homepage/ 301
+/homepage /homepage/ 301
+/trending /trending/ 301
+/faq /faq/ 301
+/contact /contact/ 301
+/content-guidelines /content-guidelines/ 301
+/download /download/ 301
+/responsible-play /responsible-play/ 301
+/privacy-policy /privacy-policy/ 301
+/terms /terms/ 301
+/cookie-policy /cookie-policy/ 301
+
 # Old APK builds superseded by yono777_SCHFQRY8DAS.apk (2026-08-03) — send any
 # bookmarked/inbound links to old filenames to the current build.
 /Yono777Hub.apk /yono777_SCHFQRY8DAS.apk 301
