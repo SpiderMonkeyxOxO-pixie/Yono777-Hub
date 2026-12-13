@@ -17,7 +17,7 @@
   </script>
 
   <title>Cookie Policy | Yono777Hub &mdash; Game Review Platform</title>
-  <meta name="description" content="Yono777Hub Cookie Policy — what browser storage we use, why, and how to manage or withdraw your consent." />
+  <meta name="description" content="Yono777Hub Cookie Policy — what cookies and browser storage we use, why, and how to manage or block them." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#08080b" />
   <meta name="color-scheme" content="dark" />
@@ -43,7 +43,7 @@
     "@id": "https://yono777hub.com/cookie-policy",
     "name": "Cookie Policy | Yono777Hub",
     "url": "https://yono777hub.com/cookie-policy",
-    "description": "Yono777Hub Cookie Policy — browser storage usage and consent management.",
+    "description": "Yono777Hub Cookie Policy — cookies, analytics and browser storage, and how to manage them.",
     "inLanguage": "en-IN",
     "isPartOf": { "@type": "WebSite", "name": "Yono777Hub", "url": "https://yono777hub.com/" },
     "breadcrumb": {
@@ -119,18 +119,18 @@
     </nav>
     <div class="page-hero__label">Legal</div>
     <h1 class="page-hero__title">Cookie <span>Policy</span></h1>
-    <p class="page-hero__desc">Last updated: 19 May 2026 &nbsp;&bull;&nbsp; Effective: 19 May 2026</p>
+    <p class="page-hero__desc">Last updated: 13 December 2026 &nbsp;&bull;&nbsp; Effective: 13 December 2026</p>
   </div>
 
   <main id="legal-content">
     <div class="rp-section" style="max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem;">
 
       <div class="rp-alert" style="margin-bottom:2rem;">
-        <p><strong>Plain summary:</strong> We use the bare minimum browser storage needed to run this site. We set no advertising cookies, no tracking pixels, and no third-party analytics cookies. We do load fonts from Google's servers, which may involve Google logging your IP.</p>
+        <p><strong>Plain summary:</strong> We use a small amount of browser storage to run this site, and Google Analytics cookies to measure how visitors use it. Google Analytics starts when a page loads. We do not use advertising cookies. Our fonts are served from our own website, not from Google.</p>
       </div>
 
       <h2>1. What Are Cookies and Local Storage?</h2>
-      <p>Cookies are small text files stored by your browser when you visit a website. We also use <strong>sessionStorage</strong> and <strong>localStorage</strong> — similar browser-based storage mechanisms that do not involve server-side cookies. None of the storage we use contains personally identifiable information beyond what you explicitly provide.</p>
+      <p>Cookies are small text files stored by your browser when you visit a website. We also use <strong>sessionStorage</strong> and <strong>localStorage</strong> — similar browser-based storage mechanisms that stay in your browser. Google Analytics cookies contain a randomly generated identifier that distinguishes one browser from another. They do not contain your name or email address.</p>
 
       <h2 style="margin-top:2rem;">2. Storage We Use</h2>
       <table class="state-table" role="table" style="margin-top:1rem;">
@@ -154,64 +154,84 @@
           <tr>
             <td><code>cookieConsent</code></td>
             <td>localStorage</td>
-            <td>Records your cookie consent choice so the consent banner does not re-appear</td>
-            <td>365 days</td>
+            <td>Remembers that you closed the cookie notice so it does not re-appear</td>
+            <td>Until you clear your browser storage or reset the notice</td>
             <td>First party</td>
           </tr>
           <tr>
-            <td>Google Fonts request</td>
-            <td>HTTP request (no cookie set by us)</td>
-            <td>Loads Inter and Bebas Neue typefaces from Google's CDN. Google may log your IP address as part of the request</td>
-            <td>Cached by browser per Google's cache headers</td>
-            <td>Third party (Google LLC)</td>
+            <td><code>server_name_session</code></td>
+            <td>Cookie</td>
+            <td>Session identifier set by our web server software</td>
+            <td>24 hours</td>
+            <td>First party</td>
+          </tr>
+          <tr>
+            <td><code>_ga</code></td>
+            <td>Cookie</td>
+            <td>Google Analytics: distinguishes one browser from another so we can count visitors</td>
+            <td>Up to 2 years</td>
+            <td>First-party cookie; data is sent to Google LLC</td>
+          </tr>
+          <tr>
+            <td><code>_ga_ZS7GS6905D</code></td>
+            <td>Cookie</td>
+            <td>Google Analytics: keeps track of a visit, such as the pages viewed</td>
+            <td>Up to 2 years</td>
+            <td>First-party cookie; data is sent to Google LLC</td>
+          </tr>
+          <tr>
+            <td>Cloudflare Web Analytics</td>
+            <td>Script (no cookie)</td>
+            <td>Measures page views and loading speed</td>
+            <td>Not stored in your browser</td>
+            <td>Third party (Cloudflare, Inc.)</td>
           </tr>
         </tbody>
       </table>
 
-      <h2 style="margin-top:2rem;">3. Strictly Necessary Storage</h2>
-      <p>The <code>barDismissed</code> sessionStorage item is strictly necessary for the Platform to function as expected — without it, the compliance notice bar would reappear on every page navigation during your session. This storage does not require consent under applicable law.</p>
+      <h2 style="margin-top:2rem;">3. Functional Storage</h2>
+      <p>The <code>barDismissed</code> and <code>cookieConsent</code> items only remember that you closed the content notice bar and the cookie notice. Without them, both would reappear as you move between pages. They are not used to track you.</p>
 
-      <h2 style="margin-top:2rem;">4. Consent-Based Storage</h2>
-      <p>The <code>cookieConsent</code> localStorage item requires your consent and is only set after you click <strong>Accept</strong> on the cookie consent banner. You may withdraw your consent at any time by following the steps in Section 6 below.</p>
+      <h2 style="margin-top:2rem;">4. Analytics Cookies</h2>
+      <p>Google Analytics cookies are set when you open a page on this site, whether or not you have closed the cookie notice. Closing the notice does not turn analytics on or off. Section 6 explains how to block or delete these cookies.</p>
 
-      <h2 style="margin-top:2rem;">5. Third-Party: Google Fonts</h2>
-      <p>We load the Inter and Bebas Neue fonts from <strong>fonts.googleapis.com</strong> and <strong>fonts.gstatic.com</strong>. When your browser fetches these font files, Google may collect and process your IP address and browser information. We do not control this processing. For full details, see:</p>
+      <h2 style="margin-top:2rem;">5. Third-Party Analytics Services</h2>
+      <p>We use <strong>Google Analytics</strong> to understand which pages are visited and how visitors find them. Google receives information such as the pages you view, your approximate location, and your browser and device type, and your browser connects to Google's servers to send it. We also use <strong>Cloudflare</strong> to deliver this site and measure page performance. For full details, see:</p>
       <ul style="margin:0.75rem 0 0 1.2rem;">
         <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Google Privacy Policy</a></li>
-        <li><a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Google Fonts Privacy FAQ</a></li>
+        <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">How Google uses information from sites that use its services</a></li>
+        <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Cloudflare Privacy Policy</a></li>
       </ul>
-      <p style="margin-top:0.75rem;">If you prefer to prevent Google Fonts requests, you can block <code>fonts.googleapis.com</code> in your browser or use a browser extension such as uBlock Origin.</p>
+      <p style="margin-top:0.75rem;">To opt out of Google Analytics on all websites, you can install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Google Analytics Opt-out Browser Add-on</a>.</p>
 
-      <h2 style="margin-top:2rem;">6. Managing &amp; Withdrawing Consent</h2>
-      <p>You can manage or withdraw your cookie consent at any time using any of the following methods:</p>
+      <h2 style="margin-top:2rem;">6. Managing Cookies &amp; Storage</h2>
+      <p>You can manage the cookies and storage used by this site in any of the following ways:</p>
       <div class="rp-tips-grid" style="margin-top:1rem;">
         <div class="rp-tip-card">
           <span class="rp-tip-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
           <h4>Clear Browser Storage</h4>
-          <p>Open browser Settings &rarr; Privacy &rarr; Clear browsing data &rarr; select Cookies and Cached data.</p>
+          <p>Open browser Settings &rarr; Privacy &rarr; Clear browsing data &rarr; select Cookies and site data. This also deletes Google Analytics cookies.</p>
         </div>
         <div class="rp-tip-card">
           <span class="rp-tip-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
-          <h4>Withdraw via Button</h4>
-          <p>Click the button below to immediately clear your consent record and re-show the consent banner on your next visit.</p>
+          <h4>Reset the Cookie Notice</h4>
+          <p>Click the button below to show the cookie notice again on your next page load. This does not turn off analytics.</p>
         </div>
         <div class="rp-tip-card">
           <span class="rp-tip-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></span>
           <h4>Block All Cookies</h4>
-          <p>Configure your browser to block all cookies and local storage. Note: some UI features (like dismissing the notice bar) will not function.</p>
+          <p>Configure your browser to block all cookies and local storage, including analytics cookies. Note: some UI features (like dismissing the notice bar) will not function.</p>
         </div>
       </div>
       <div style="text-align:center;margin-top:1.5rem;">
-        <button id="withdrawConsentBtn" class="btn btn--outline" onclick="localStorage.removeItem('cookieConsent');sessionStorage.removeItem('barDismissed');alert('Your consent has been withdrawn. The consent banner will appear on your next page load.');this.textContent='Consent Withdrawn';">Withdraw Cookie Consent</button>
+        <button id="withdrawConsentBtn" class="btn btn--outline" onclick="localStorage.removeItem('cookieConsent');sessionStorage.removeItem('barDismissed');alert('The cookie notice will appear again on your next page load.');this.textContent='Notice Reset';">Reset Cookie Notice</button>
       </div>
 
-      <h2 style="margin-top:2rem;">7. No Tracking or Advertising Cookies</h2>
+      <h2 style="margin-top:2rem;">7. No Advertising Cookies</h2>
       <p>We confirm that Yono777Hub does <strong>not</strong> use:</p>
       <ul style="margin:0.75rem 0 0 1.2rem;display:flex;flex-direction:column;gap:0.4rem;">
         <li>Advertising or remarketing cookies</li>
-        <li>Analytics cookies (Google Analytics, Meta Pixel, etc.)</li>
-        <li>Social media tracking pixels</li>
-        <li>Cross-site tracking technologies</li>
+        <li>Social media tracking pixels (such as Meta Pixel)</li>
         <li>Fingerprinting scripts</li>
       </ul>
 
@@ -289,12 +309,12 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav();});
   </script>
 
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" aria-describedby="cookieBannerText">
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie notice" aria-describedby="cookieBannerText">
     <div class="cookie-banner__inner">
-      <p class="cookie-banner__text" id="cookieBannerText">We use minimal browser storage to operate this site and load fonts from Google's servers. No tracking or advertising cookies are used. See our <a href="/cookie-policy" aria-current="page">Cookie Policy</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>
+      <p class="cookie-banner__text" id="cookieBannerText">We use browser storage to run this site and Google Analytics cookies to measure visits. We do not use advertising cookies. See our <a href="/cookie-policy" aria-current="page">Cookie Policy</a> and <a href="/privacy-policy">Privacy Policy</a>.</p>
       <div class="cookie-banner__actions">
         <a href="/cookie-policy" class="btn btn--secondary" style="font-size:0.82rem;padding:0.5rem 1rem;">Cookie Policy</a>
-        <button id="cookieAccept" class="btn btn--primary" style="font-size:0.82rem;padding:0.5rem 1.2rem;">Accept &amp; Continue</button>
+        <button id="cookieAccept" class="btn btn--primary" style="font-size:0.82rem;padding:0.5rem 1.2rem;">OK, Got It</button>
       </div>
     </div>
   </div>

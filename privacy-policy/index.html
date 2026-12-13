@@ -127,7 +127,7 @@
     </nav>
     <div class="page-hero__label">Legal</div>
     <h1 class="page-hero__title">Privacy <span>Policy</span></h1>
-    <p class="page-hero__desc">Last updated: 19 May 2026 &nbsp;&bull;&nbsp; Effective: 19 May 2026</p>
+    <p class="page-hero__desc">Last updated: 13 December 2026 &nbsp;&bull;&nbsp; Effective: 13 December 2026</p>
   </div>
 
   <main id="legal-content">
@@ -148,7 +148,8 @@
         <tbody>
           <tr><td><strong>Contact Enquiries</strong></td><td>Name, email address, message content</td><td>To respond to your enquiry</td></tr>
           <tr><td><strong>Session Preferences</strong></td><td>sessionStorage flag (compliance bar dismiss)</td><td>UI preference — not personal data</td></tr>
-          <tr><td><strong>Cookie Consent</strong></td><td>localStorage flag (consent choice)</td><td>Record of your cookie consent</td></tr>
+          <tr><td><strong>Cookie Notice</strong></td><td>localStorage flag (notice closed)</td><td>Remembers that you closed the cookie notice</td></tr>
+          <tr><td><strong>Analytics</strong></td><td>Google Analytics cookie identifier, pages viewed, approximate location, browser and device type</td><td>To understand how visitors use the site</td></tr>
           <tr><td><strong>Technical Logs</strong></td><td>IP address, browser type, page visited (server logs)</td><td>Security and platform stability — deleted within 30 days</td></tr>
         </tbody>
       </table>
@@ -160,7 +161,7 @@
         <li>Responding to contact form enquiries and game recommendations</li>
         <li>Maintaining platform security and preventing misuse</li>
         <li>Complying with applicable Indian law and regulatory requirements</li>
-        <li>Improving platform performance (using aggregated, anonymised analytics only)</li>
+        <li>Understanding how visitors use the site and improving it, using Google Analytics and Cloudflare</li>
       </ul>
       <p style="margin-top:0.75rem;">We do <strong>not</strong> use your data for profiling, targeted advertising, or sale to third parties.</p>
 
@@ -175,7 +176,8 @@
       <h2 style="margin-top:2rem;">5. Data Sharing</h2>
       <p>We do <strong>not</strong> sell, rent, or trade your personal data. We may share data with:</p>
       <ul style="margin:0.75rem 0 0 1.2rem;display:flex;flex-direction:column;gap:0.4rem;">
-        <li><strong>Google LLC</strong> — Google Fonts is loaded from Google's servers; Google may log your IP address when serving font files. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Google's Privacy Policy</a>.</li>
+        <li><strong>Google LLC</strong> — we use Google Analytics, which sets cookies and sends information about your visit to Google. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Google's Privacy Policy</a>.</li>
+        <li><strong>Cloudflare, Inc.</strong> — delivers and protects this site and measures page performance, so it processes visitor IP addresses.</li>
         <li><strong>Hosting providers</strong> — our web host processes server logs for platform operation.</li>
         <li><strong>Law enforcement</strong> — if required by a valid court order or government authority under Indian law.</li>
       </ul>
@@ -186,7 +188,8 @@
         <tbody>
           <tr><td>Contact form messages</td><td>12 months from receipt, then securely deleted</td></tr>
           <tr><td>Server access logs</td><td>30 days, then automatically purged</td></tr>
-          <tr><td>Cookie consent record</td><td>Until you clear browser storage or withdraw consent</td></tr>
+          <tr><td>Cookie notice record</td><td>Until you clear browser storage or reset the notice</td></tr>
+          <tr><td>Google Analytics cookies</td><td>Up to 2 years in your browser, unless you delete them sooner</td></tr>
         </tbody>
       </table>
 
@@ -227,7 +230,7 @@
       <p style="margin-top:1rem;">To exercise any of these rights, email our Grievance Officer at <a href="mailto:yono777hubsupport@gmail.com" style="color:var(--accent)">yono777hubsupport@gmail.com</a> with the subject line <strong>"DPDP Rights Request"</strong>. We will acknowledge your request within <strong>72 hours</strong> and respond fully within <strong>30 days</strong>.</p>
 
       <h2 style="margin-top:2rem;">8. Cookies and Local Storage</h2>
-      <p>We use minimal browser storage. No tracking or advertising cookies are set. See our full <a href="/cookie-policy" style="color:var(--accent)">Cookie Policy</a> for details.</p>
+      <p>We use browser storage to run this site and Google Analytics cookies to measure visits. We do not use advertising cookies. See our full <a href="/cookie-policy" style="color:var(--accent)">Cookie Policy</a> for details.</p>
 
       <h2 style="margin-top:2rem;">9. Children's Privacy</h2>
       <p>Yono777Hub is intended for users aged <strong>18 and above</strong>. We do not knowingly collect personal data from children under 18. If you believe a minor has submitted data to us, please contact our Grievance Officer immediately and we will delete it promptly.</p>
@@ -323,12 +326,12 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav();});
   </script>
 
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" aria-describedby="cookieBannerText">
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie notice" aria-describedby="cookieBannerText">
     <div class="cookie-banner__inner">
-      <p class="cookie-banner__text" id="cookieBannerText">We use minimal browser storage to operate this site and load fonts from Google's servers. No tracking or advertising cookies are used. See our <a href="/cookie-policy">Cookie Policy</a> and <a href="/privacy-policy" aria-current="page">Privacy Policy</a>.</p>
+      <p class="cookie-banner__text" id="cookieBannerText">We use browser storage to run this site and Google Analytics cookies to measure visits. We do not use advertising cookies. See our <a href="/cookie-policy">Cookie Policy</a> and <a href="/privacy-policy" aria-current="page">Privacy Policy</a>.</p>
       <div class="cookie-banner__actions">
         <a href="/cookie-policy" class="btn btn--secondary" style="font-size:0.82rem;padding:0.5rem 1rem;">Cookie Policy</a>
-        <button id="cookieAccept" class="btn btn--primary" style="font-size:0.82rem;padding:0.5rem 1.2rem;">Accept &amp; Continue</button>
+        <button id="cookieAccept" class="btn btn--primary" style="font-size:0.82rem;padding:0.5rem 1.2rem;">OK, Got It</button>
       </div>
     </div>
   </div>
