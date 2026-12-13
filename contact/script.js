@@ -74,22 +74,10 @@ if (heroImg) {
   else heroImg.addEventListener('load', () => heroImg.classList.add('loaded'));
 }
 
-/* ── Build star rating HTML ── */
-function buildStars(rating) {
-  const filled = Math.round(parseFloat(rating));
-  const starFull  = `<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
-  const starEmpty = `<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" class="card__star--empty"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
-  let html = '<span class="card__stars">';
-  for (let i = 1; i <= 5; i++) html += i <= filled ? starFull : starEmpty;
-  html += '</span>';
-  return html;
-}
-
 /* ── Build card (links to game detail page) ── */
 function createCard(poster) {
   const slug    = toSlug(poster.name);
   const tagList = poster.tags || [];
-  const rating  = computeRating(poster.name);
 
   const card = document.createElement('a');
   card.className = 'card';
@@ -120,10 +108,6 @@ function createCard(poster) {
         <span>${tagList[0] || ''}</span>
         ${tagList[1] ? `<span class="card__dot"></span><span>${tagList[1]}</span>` : ''}
       </p>
-      <div class="card__rating" aria-label="Rating ${rating} out of 5">
-        ${buildStars(rating)}
-        <span class="card__rating-score">${rating}</span>
-      </div>
     </div>
   `;
   return card;
