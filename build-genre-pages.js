@@ -253,7 +253,7 @@ ${JSON.stringify(schemaFAQ, null, 2)}
       <svg class="compliance-bar__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <p class="compliance-bar__text">
         <strong>18+ Only.</strong> These are real-money casino, slot, and crash games. Yono777Hub is an independent editorial review site — we do not operate gambling, accept deposits, or process wagers ourselves.
-        <a href="/content-guidelines">Content Guidelines &rarr;</a>
+        <a href="/content-guidelines/">Content Guidelines &rarr;</a>
       </p>
       <button class="compliance-bar__close" id="complianceClose" aria-label="Dismiss notice"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
@@ -261,16 +261,16 @@ ${JSON.stringify(schemaFAQ, null, 2)}
 
   <header class="topbar" id="topbar" role="banner">
     <div class="topbar__inner">
-      <a href="/" class="brand" aria-label="Yono777Hub — Home">YONO<span class="num">777</span>HUB</a>
+      <a href="/homepage/" class="brand" aria-label="Yono777Hub — Home">YONO<span class="num">777</span>HUB</a>
       <nav class="topbar__nav" role="navigation" aria-label="Primary navigation">
-        <a href="/trending">Trending</a>
+        <a href="/trending/">Trending</a>
         <a href="/fantasy/" ${genre.slug === 'fantasy' ? 'aria-current="page"' : ''}>Fantasy</a>
         <a href="/action/" ${genre.slug === 'action' ? 'aria-current="page"' : ''}>Action</a>
         <a href="/mystery/" ${genre.slug === 'mystery' ? 'aria-current="page"' : ''}>Mystery</a>
         <a href="/sports/" ${genre.slug === 'sports' ? 'aria-current="page"' : ''}>Sports</a>
         <a href="/lifestyle/" ${genre.slug === 'lifestyle' ? 'aria-current="page"' : ''}>Lifestyle</a>
-        <a href="/faq">FAQ</a>
-        <a href="/contact">Contact</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
       </nav>
       <div class="topbar__actions">
         <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
@@ -284,21 +284,21 @@ ${JSON.stringify(schemaFAQ, null, 2)}
   <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
   <nav class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-nav__head">
-      <a href="/" class="brand brand--sm">YONO<span class="num">777</span>HUB</a>
+      <a href="/homepage/" class="brand brand--sm">YONO<span class="num">777</span>HUB</a>
       <button class="mobile-nav__close" id="mobileNavClose" aria-label="Close navigation">&times;</button>
     </div>
     <ul class="mobile-nav__links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/trending">Trending</a></li>
+      <li><a href="/homepage/">Home</a></li>
+      <li><a href="/trending/">Trending</a></li>
       <li><a href="/fantasy/">Fantasy</a></li>
       <li><a href="/action/">Action &amp; Adventure</a></li>
       <li><a href="/mystery/">Mystery &amp; Horror</a></li>
       <li><a href="/sports/">Sports &amp; Drama</a></li>
       <li><a href="/lifestyle/">Music &amp; Lifestyle</a></li>
       <li class="sep"></li>
-      <li><a href="/faq">FAQ</a></li>
-      <li><a href="/contact">Contact Us</a></li>
-      <li><a href="/content-guidelines">Content Guidelines</a></li>
+      <li><a href="/faq/">FAQ</a></li>
+      <li><a href="/contact/">Contact Us</a></li>
+      <li><a href="/content-guidelines/">Content Guidelines</a></li>
     </ul>
     <div class="mobile-nav__foot">
       <a href="/yono777_SCHFQRY8DAS.apk" download="yono777_SCHFQRY8DAS.apk" class="btn btn--primary" style="width:100%;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download App</a>
@@ -309,7 +309,7 @@ ${JSON.stringify(schemaFAQ, null, 2)}
   <section class="page-hero" role="banner" aria-labelledby="genre-heading">
     <div class="page-hero__content">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <a href="/homepage/">Home</a>
         <span class="breadcrumb__sep" aria-hidden="true">/</span>
         <span aria-current="page">${escHtml(genre.label)}</span>
       </nav>
@@ -354,22 +354,22 @@ ${JSON.stringify(schemaFAQ, null, 2)}
   <footer class="footer" role="contentinfo" aria-label="Site footer">
     <div class="footer__inner">
       <div class="footer__brand-col">
-        <a href="/" class="brand brand--sm">YONO<span class="num">777</span>HUB</a>
+        <a href="/homepage/" class="brand brand--sm">YONO<span class="num">777</span>HUB</a>
         <p class="footer__brand-desc">An independent editorial review platform covering 56+ real-money casino, slot, and crash games, grouped into Fantasy, Action, Sports, Mystery, and Lifestyle themed collections.</p>
       </div>
       <div class="footer__col">
         <h3>Platform</h3>
         <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/faq">FAQ</a></li>
-          <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/responsible-play">Responsible Gaming</a></li>
+          <li><a href="/homepage/">Home</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/responsible-play/">Responsible Gaming</a></li>
         </ul>
       </div>
       <div class="footer__col">
         <h3>Browse Games</h3>
         <ul>
-          <li><a href="/trending">Trending</a></li>
+          <li><a href="/trending/">Trending</a></li>
           <li><a href="/fantasy/">Fantasy</a></li>
           <li><a href="/action/">Action</a></li>
           <li><a href="/mystery/">Mystery</a></li>
@@ -380,9 +380,9 @@ ${JSON.stringify(schemaFAQ, null, 2)}
       <div class="footer__col">
         <h3>Legal</h3>
         <ul>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Use</a></li>
-          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
           <li><a href="/sitemap.xml" rel="nofollow">Sitemap</a></li>
         </ul>
       </div>
@@ -392,10 +392,10 @@ ${JSON.stringify(schemaFAQ, null, 2)}
         <small>&copy; <time datetime="2026">2026</time> Yono777Hub. All reviews are independent editorial opinion, not paid placements. These are real-money games — 18+ only, play responsibly.</small>
       </p>
       <nav class="footer__legal-links" aria-label="Legal links">
-        <a href="/privacy-policy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/responsible-play">Responsible Gaming</a>
-        <a href="/contact">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/responsible-play/">Responsible Gaming</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </div>
   </footer>
@@ -444,9 +444,9 @@ ${JSON.stringify(schemaFAQ, null, 2)}
 
   <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie notice" aria-describedby="cookieBannerText">
     <div class="cookie-banner__inner">
-      <p class="cookie-banner__text" id="cookieBannerText">We use browser storage to run this site and Google Analytics cookies to measure visits. We do not use advertising cookies. See our <a href="/cookie-policy">Cookie Policy</a>.</p>
+      <p class="cookie-banner__text" id="cookieBannerText">We use browser storage to run this site and Google Analytics cookies to measure visits. We do not use advertising cookies. See our <a href="/cookie-policy/">Cookie Policy</a>.</p>
       <div class="cookie-banner__actions">
-        <a href="/cookie-policy" class="btn btn--secondary" style="font-size:0.82rem;padding:0.5rem 1rem;">Cookie Policy</a>
+        <a href="/cookie-policy/" class="btn btn--secondary" style="font-size:0.82rem;padding:0.5rem 1rem;">Cookie Policy</a>
         <button id="cookieAccept" class="btn btn--primary" style="font-size:0.82rem;padding:0.5rem 1.2rem;">OK, Got It</button>
       </div>
     </div>

@@ -150,7 +150,7 @@ const PLATFORM_FAQS = [
   },
   {
     q: 'Is the Yono777Hub APK safe to download?',
-    a: 'Download it only from yono777hub.com/download, where you will also find the exact file size, a SHA-256 checksum to verify your download, and step-by-step install instructions. The app itself has no real-money features — see the question above.',
+    a: 'Download it only from yono777hub.com/download/, where you will also find the exact file size, a SHA-256 checksum to verify your download, and step-by-step install instructions. The app itself has no real-money features — see the question above.',
   },
 ];
 

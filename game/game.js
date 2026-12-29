@@ -77,7 +77,7 @@ if (!poster) {
   document.getElementById('heroImg').alt = 'Game not found';
   document.getElementById('heroCategory').textContent = '';
   const cta = document.querySelector('.game-hero__cta');
-  if (cta) cta.innerHTML = '<a href="/homepage" class="btn btn--primary">&#8592; Browse All Games</a>';
+  if (cta) cta.innerHTML = '<a href="/homepage/" class="btn btn--primary">&#8592; Browse All Games</a>';
 } else {
   renderGame(poster);
 }
@@ -272,7 +272,7 @@ function renderGame(p) {
 
 /* ── Helpers ── */
 function genreHubUrl(cat) {
-  return cat === 'trending' ? '/trending' : `/${cat}/`;
+  return cat === 'trending' ? '/trending/' : `/${cat}/`;
 }
 function setMeta(name, content) {
   let el = document.querySelector(`meta[name="${name}"]`);
